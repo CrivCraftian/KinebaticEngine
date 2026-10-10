@@ -2,4 +2,7 @@
 
 #include <Application.h>
 
-#include <EntryPoint.h>
+namespace KBT
+{
+    Application* CreateApplication();
+}

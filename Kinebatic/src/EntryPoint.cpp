@@ -1,6 +1,4 @@
-#pragma once
-
-#include <Application.h>
+#include <Kinebatic.h>
 
 extern KBT::Application* KBT::CreateApplication();
 
