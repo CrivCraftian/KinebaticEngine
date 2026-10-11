@@ -1,6 +1,6 @@
 add_library(Kinebatic STATIC
     src/Kinebatic.cpp
- "include/Kinebatic.h" "src/Application.cpp" "include/Application.h" "include/Core.h" "src/Core/Core.cpp"  "include/Window.h" "src/Core/Window.cpp")
+ "include/Kinebatic.h" "src/Application.cpp" "include/Application.h" "include/Core.h" "src/Core/Core.cpp"  "include/Window.h" "src/Core/Window.cpp" "include/D3DRenderer.h" "src/Renderer/D3DRenderer.cpp")
 
 target_include_directories(Kinebatic
     PUBLIC
@@ -15,4 +15,6 @@ target_link_libraries(Kinebatic PRIVATE
     EnTT::EnTT
     Jolt::Jolt
     imgui::imgui
+    d3d11
+    dxgi
 )

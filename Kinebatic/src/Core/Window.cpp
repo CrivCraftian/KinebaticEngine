@@ -55,11 +55,13 @@ KBT::Window::Window(const std::string& title, MessageHandler handler, void* cont
 
 	if (m_handle == nullptr)
 	{
-		// Window creation failed.
+		MessageBox(nullptr, "CreateWindowEx failed", "Error", MB_OK);
 		return;
 	}
 
+
 	ShowWindow(m_handle, SW_SHOW);
+
 	SetForegroundWindow(m_handle);
 	SetFocus(m_handle);
 

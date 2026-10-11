@@ -2,7 +2,7 @@
 #include <Window.h>
 
 namespace KBT {
-	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, 1920, 1080, false) {
+	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, screenWidth, screenHeight, false) {
 
 	}
 
@@ -10,22 +10,32 @@ namespace KBT {
 
 	}
 
+	void Application::init()
+	{
+
+	}
+
 	void Application::Run() {
 		MSG message{};
 
-		while (true) {
-			const BOOL result = GetMessage(&message, nullptr, 0, 0);
+		renderer = std::make_unique<D3DRenderer>(screenWidth, screenHeight, true, m_window.GetHandle(), false, 200.f, 0.1f);
+		if (!renderer) {
+			MessageBox(m_window.GetHandle(), "Could not initialise DirectX 11.", "Error", MB_OK);
+			exit(EXIT_FAILURE);
+		}
 
-			if (result == -1) {
-				break;
+		while (message.message != WM_QUIT)
+		{
+			if (PeekMessage(&message, nullptr, 0, 0, PM_REMOVE))
+			{
+				TranslateMessage(&message);
+				DispatchMessage(&message);
 			}
-
-			if (result == 0) {
-				break;
+			else
+			{
+				renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
+				renderer->EndFrame();
 			}
-
-			TranslateMessage(&message);
-			DispatchMessage(&message);
 		}
 	}
 

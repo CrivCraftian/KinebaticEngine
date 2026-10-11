@@ -2,6 +2,9 @@
 
 #include <Windows.h>
 #include <Window.h>
+#include <D3DRenderer.h>
+
+#include <memory>
 
 namespace KBT {
 	class Application {
@@ -9,9 +12,13 @@ namespace KBT {
 		Application();
 		~Application();
 
+		void init();
 		void Run();
 
 	private:
+		int screenWidth = 1920;
+		int screenHeight = 1080;
+
 		static LRESULT MessageHandlerThunk(
 			void* context, HWND hwnd, UINT message,
 			WPARAM wParam, LPARAM lParam);
@@ -20,6 +27,9 @@ namespace KBT {
 			HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 		Window m_window;
+
+		std::unique_ptr<D3DRenderer> renderer;
+
 	};
 
 	Application* CreateApplication();
