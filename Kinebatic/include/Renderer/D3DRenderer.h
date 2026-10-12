@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Renderer/Renderer.h>
 #include <vector>
 #include <string>
 
@@ -11,7 +12,7 @@
 using namespace DirectX;
 
 namespace KBT {
-	class D3DRenderer {
+	class D3DRenderer final : public Renderer {
 	public:
 		void* operator new(size_t i) {
 			return _mm_malloc(i, 16);
@@ -21,11 +22,13 @@ namespace KBT {
 			_mm_free(p);
 		}
 
-		D3DRenderer(int screenWidth, int screenHeight, bool vsync, HWND hwnd, bool fullscreen, float screenDepth, float screenNear);
-		~D3DRenderer();
+		explicit D3DRenderer(HWND hwnd);
+		~D3DRenderer() override;
+
+		bool Initialise(const RendererConfig& config) override;
 	
-		void BeginFrame(float r, float g, float b, float a);
-		void EndFrame();
+		void BeginFrame(float r, float g, float b, float a) override;
+		void EndFrame() override;
 
 		ID3D11Device* GetDevice();
 		ID3D11DeviceContext* GetDeviceContext();
@@ -45,6 +48,7 @@ namespace KBT {
 		bool GetWireframeState();
 
 		void setBackBufferRenderTarget();
+		void SetViewport(int width, int height) override;
 		void resetViewport();
 
 	private:
@@ -66,7 +70,7 @@ namespace KBT {
 		bool alphaBlendState;
 
 		bool isFullScreen;
-		HWND* wnd = nullptr;
+		HWND wnd = nullptr;
 		int screenHeight;
 		int screenWidth;
 		float FOV;

@@ -1,29 +1,10 @@
-#include <D3DRenderer.h>
+#include <Renderer/D3DRenderer.h>
 
 namespace KBT {
-	KBT::D3DRenderer::D3DRenderer(int screenWidth, int screenHeight, bool vsync, HWND hwnd, bool fullscreen, float screenDepth, float screenNear)
+	KBT::D3DRenderer::D3DRenderer(HWND hwnd)
+		: wnd(hwnd)
 	{
-		vsync_enabled = vsync;
-		wireframeState = false;
-		zbufferState = true;
-		alphaBlendState = false;
 
-		wnd = &hwnd;
-		isFullScreen = fullscreen;
-		this->screenHeight = screenHeight;
-		this->screenWidth = screenWidth;
-
-		nearPlane = screenNear;
-		farPlane = screenDepth;
-
-		CreateDevice();
-		CreateSwapchain();
-		CreateRenderTargetView();
-		CreateDepthBuffer();
-		CreateStencilBuffer();
-		CreateDefaultRasterState();
-		CreateDepthlDisableState();
-		CreateBlendState();
 	}
 
 	KBT::D3DRenderer::~D3DRenderer()
@@ -98,6 +79,32 @@ namespace KBT {
 			swapChain->Release();
 			swapChain = 0;
 		}
+	}
+
+	bool D3DRenderer::Initialise(const RendererConfig& config)
+	{
+		vsync_enabled = config.vsync;
+		wireframeState = false;
+		zbufferState = true;
+		alphaBlendState = false;
+
+		isFullScreen = config.fullscreen;
+		this->screenHeight = config.screenHeight;
+		this->screenWidth = config.screenWidth;
+
+		nearPlane = config.screenNear;
+		farPlane = config.screenDepth;
+
+		CreateDevice();
+		CreateSwapchain();
+		CreateRenderTargetView();
+		CreateDepthBuffer();
+		CreateStencilBuffer();
+		CreateDefaultRasterState();
+		CreateDepthlDisableState();
+		CreateBlendState();
+
+		return true;
 	}
 
 	void KBT::D3DRenderer::BeginFrame(float r, float g, float b, float a)
@@ -221,6 +228,19 @@ namespace KBT {
 		return;
 	}
 
+	void D3DRenderer::SetViewport(int width, int height)
+	{
+		D3D11_VIEWPORT viewport{};
+		viewport.Width = static_cast<float>(width);
+		viewport.Height = static_cast<float>(height);
+		viewport.MinDepth = 0.0f;
+		viewport.MaxDepth = 1.0f;
+		viewport.TopLeftX = 0.0f;
+		viewport.TopLeftY = 0.0f;
+
+		deviceContext->RSSetViewports(1, &viewport);
+	}
+
 	void D3DRenderer::resetViewport()
 	{
 		deviceContext->RSSetViewports(1, &viewport);
@@ -271,7 +291,7 @@ namespace KBT {
 		swapChainDesc.BufferDesc.Height = screenHeight;
 		swapChainDesc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-		swapChainDesc.OutputWindow = *wnd;
+		swapChainDesc.OutputWindow = wnd;
 		swapChainDesc.SampleDesc.Count = 1;
 		swapChainDesc.SampleDesc.Quality = 0;
 

@@ -1,9 +1,10 @@
 #include <Application.h>
 #include <Window.h>
+#include <Renderer/RendererFactory.h>
 
 namespace KBT {
 	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, screenWidth, screenHeight, false) {
-
+		renderer = RendererFactory::Create(m_window);
 	}
 
 	Application::~Application() {
@@ -18,7 +19,16 @@ namespace KBT {
 	void Application::Run() {
 		MSG message{};
 
-		renderer = std::make_unique<D3DRenderer>(screenWidth, screenHeight, true, m_window.GetHandle(), false, 200.f, 0.1f);
+		RendererConfig render_config{
+			screenWidth,
+			screenHeight,
+			true,
+			false,
+			200.f,
+			0.1f
+		};
+
+		renderer->Initialise(render_config);
 		if (!renderer) {
 			MessageBox(m_window.GetHandle(), "Could not initialise DirectX 11.", "Error", MB_OK);
 			exit(EXIT_FAILURE);

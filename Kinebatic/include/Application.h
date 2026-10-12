@@ -2,7 +2,7 @@
 
 #include <Windows.h>
 #include <Window.h>
-#include <D3DRenderer.h>
+#include <Renderer/Renderer.h>
 
 #include <memory>
 
@@ -28,7 +28,7 @@ namespace KBT {
 
 		Window m_window;
 
-		std::unique_ptr<D3DRenderer> renderer;
+		std::unique_ptr<Renderer> renderer;
 
 	};
 
