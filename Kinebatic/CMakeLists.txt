@@ -1,6 +1,6 @@
 add_library(Kinebatic STATIC
     src/Kinebatic.cpp
- "include/Kinebatic.h" "src/Application.cpp" "include/Application.h" "include/Core.h" "src/Core/Core.cpp"  "include/Window.h" "src/Core/Window.cpp" "include/Renderer/D3DRenderer.h" "src/Renderer/DirectX11/D3DRenderer.cpp" "include/KBTpch.h" "include/Renderer/Renderer.h" "src/Renderer/Renderer.cpp" "include/Renderer/RendererFactory.h" "src/Renderer/RendererFactory.cpp")
+ "include/Kinebatic.h" "src/Application.cpp" "include/Application.h" "include/Core.h" "src/Core/Core.cpp"  "include/Window.h" "src/Core/Window.cpp" "include/Renderer/D3DRenderer.h" "src/Renderer/DirectX11/D3DRenderer.cpp" "include/KBTpch.h" "include/Renderer/Renderer.h" "src/Renderer/Renderer.cpp" "include/Renderer/RendererFactory.h" "src/Renderer/RendererFactory.cpp" "include/Core/KinebaticMath.h" "src/Core/KinebaticMath.cpp" "include/ECS/Transform.h" "include/Scene/SceneManager.h" "include/Scene/Scene.h" "include/Scene/SystemManager.h"  "include/ECS/Systems/BaseSystem.h" "include/Core/TimeManager.h")
 
 target_include_directories(Kinebatic
     PUBLIC
