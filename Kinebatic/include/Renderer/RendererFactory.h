@@ -3,11 +3,11 @@
 #include <Window.h>
 
 #include <memory>
-#include <Renderer/Renderer.h>
+#include <Renderer/GraphicsContext.h>
 
 namespace KBT {
 	class RendererFactory {
 	public:
-		static std::unique_ptr<Renderer> Create(Window& window);
+		static std::unique_ptr<GraphicsContext> Create(Window& window);
 	};
 }

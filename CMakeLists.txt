@@ -11,11 +11,14 @@ endif()
 
 project ("KinebaticEngine" LANGUAGES CXX)
 
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(KBT_RENDERER_API "D3D11" CACHE STRING "Direct X")
+set_property(CACHE KBT_RENDERER_API PROPERTY STRINGS D3D11 Vulkan)
+
 # Include sub-projects.
 add_subdirectory ("Kinebatic")
 add_subdirectory("Sandbox")
 
-
-set(KBT_RENDERER_API "D3D11" CACHE STRING "Direct X")
-
-set_property(CACHE KBT_RENDERER_API PROPERTY STRINGS D3D11 Vulkan)

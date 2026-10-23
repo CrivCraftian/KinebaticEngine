@@ -5,14 +5,18 @@
 namespace KBT {
 	class TimeManager {
 	public:
+		TimeManager();
 		DISABLE_COPY_AND_MOVE(TimeManager);
 
-		const float& DeltaTime() {}
+		void Update();
+		const float& DeltaTime();
 
 	private:
+		using Clock = std::chrono::steady_clock;
+
 		bool m_stopped;
-		uint64_t m_previousTime;
-		float m_deltaTime;
+		Clock::time_point m_previousTime;
+		float m_deltaTime = 0.f;
 		float m_totalTime;
 	};
 }

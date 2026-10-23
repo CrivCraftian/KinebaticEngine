@@ -3,7 +3,10 @@
 #include <Renderer/RendererFactory.h>
 
 namespace KBT {
-	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, screenWidth, screenHeight, false) {
+	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, screenWidth, screenHeight, false),
+		m_timeManager(), 
+		m_sceneManager() 
+	{
 		renderer = RendererFactory::Create(m_window);
 	}
 
@@ -36,6 +39,7 @@ namespace KBT {
 
 		while (message.message != WM_QUIT)
 		{
+
 			if (PeekMessage(&message, nullptr, 0, 0, PM_REMOVE))
 			{
 				TranslateMessage(&message);
@@ -43,7 +47,13 @@ namespace KBT {
 			}
 			else
 			{
+				m_timeManager.Update();
+				
 				renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
+				
+				// Scene Updates Go here
+				m_sceneManager.Update(&m_timeManager);
+
 				renderer->EndFrame();
 			}
 		}

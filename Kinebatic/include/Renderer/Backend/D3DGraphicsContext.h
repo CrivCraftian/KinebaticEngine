@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Renderer/Renderer.h>
+#include <Renderer/GraphicsContext.h>
 #include <vector>
 #include <string>
 
@@ -12,7 +12,7 @@
 using namespace DirectX;
 
 namespace KBT {
-	class D3DRenderer final : public Renderer {
+	class D3DGraphicsContext final : public GraphicsContext {
 	public:
 		void* operator new(size_t i) {
 			return _mm_malloc(i, 16);
@@ -22,8 +22,8 @@ namespace KBT {
 			_mm_free(p);
 		}
 
-		explicit D3DRenderer(HWND hwnd);
-		~D3DRenderer() override;
+		explicit D3DGraphicsContext(HWND hwnd);
+		~D3DGraphicsContext() override;
 
 		bool Initialise(const RendererConfig& config) override;
 	
@@ -78,22 +78,22 @@ namespace KBT {
 		float nearPlane;
 		float farPlane;
 
-		IDXGIFactory1* pFactory;
-		IDXGISwapChain* swapChain;
-		ID3D11Device* device;
-		ID3D11DeviceContext* deviceContext;
-		ID3D11RenderTargetView* renderTargetView;
-		ID3D11Texture2D* depthStencilBuffer;
-		ID3D11DepthStencilState* depthStencilState;
-		ID3D11DepthStencilView* depthStencilView;
-		ID3D11RasterizerState* rasterState;
-		ID3D11RasterizerState* rasterStateWF;
+		Microsoft::WRL::ComPtr <IDXGIFactory1> pFactory;
+		Microsoft::WRL::ComPtr<IDXGISwapChain> swapChain;
+		Microsoft::WRL::ComPtr <ID3D11Device> device;
+		Microsoft::WRL::ComPtr <ID3D11DeviceContext> deviceContext;
+		Microsoft::WRL::ComPtr <ID3D11RenderTargetView> renderTargetView;
+		Microsoft::WRL::ComPtr <ID3D11Texture2D> depthStencilBuffer;
+		Microsoft::WRL::ComPtr <ID3D11DepthStencilState> depthStencilState;
+		Microsoft::WRL::ComPtr <ID3D11DepthStencilView> depthStencilView;
+		Microsoft::WRL::ComPtr <ID3D11RasterizerState> rasterState;
+		Microsoft::WRL::ComPtr <ID3D11RasterizerState> rasterStateWF;
 		XMMATRIX projectionMatrix;
 		XMMATRIX worldMatrix;
 		XMMATRIX orthoMatrix;
-		ID3D11DepthStencilState* depthDisabledStencilState;
-		ID3D11BlendState* alphaEnableBlendingState;
-		ID3D11BlendState* alphaDisableBlendingState;
+		Microsoft::WRL::ComPtr < ID3D11DepthStencilState> depthDisabledStencilState;
+		Microsoft::WRL::ComPtr < ID3D11BlendState> alphaEnableBlendingState;
+		Microsoft::WRL::ComPtr < ID3D11BlendState> alphaDisableBlendingState;
 		D3D11_VIEWPORT viewport;
 	};
 }

@@ -1,87 +1,18 @@
-#include <Renderer/D3DRenderer.h>
+#include <Renderer/Backend/D3DGraphicsContext.h>
 
 namespace KBT {
-	KBT::D3DRenderer::D3DRenderer(HWND hwnd)
+	KBT::D3DGraphicsContext::D3DGraphicsContext(HWND hwnd)
 		: wnd(hwnd)
 	{
 
 	}
 
-	KBT::D3DRenderer::~D3DRenderer()
+	KBT::D3DGraphicsContext::~D3DGraphicsContext()
 	{
-		if (swapChain)
-		{
-			swapChain->SetFullscreenState(false, NULL);
-		}
 
-		if (alphaEnableBlendingState)
-		{
-			alphaEnableBlendingState->Release();
-			alphaEnableBlendingState = 0;
-		}
-
-		if (alphaDisableBlendingState)
-		{
-			alphaDisableBlendingState->Release();
-			alphaDisableBlendingState = 0;
-		}
-
-		if (depthDisabledStencilState)
-		{
-			depthDisabledStencilState->Release();
-			depthDisabledStencilState = 0;
-		}
-
-		if (rasterState)
-		{
-			rasterState->Release();
-			rasterState = 0;
-		}
-
-		if (depthStencilView)
-		{
-			depthStencilView->Release();
-			depthStencilView = 0;
-		}
-
-		if (depthStencilState)
-		{
-			depthStencilState->Release();
-			depthStencilState = 0;
-		}
-
-		if (depthStencilBuffer)
-		{
-			depthStencilBuffer->Release();
-			depthStencilBuffer = 0;
-		}
-
-		if (renderTargetView)
-		{
-			renderTargetView->Release();
-			renderTargetView = 0;
-		}
-
-		if (deviceContext)
-		{
-			deviceContext->Release();
-			deviceContext = 0;
-		}
-
-		if (device)
-		{
-			device->Release();
-			device = 0;
-		}
-
-		if (swapChain)
-		{
-			swapChain->Release();
-			swapChain = 0;
-		}
 	}
 
-	bool D3DRenderer::Initialise(const RendererConfig& config)
+	bool D3DGraphicsContext::Initialise(const RendererConfig& config)
 	{
 		vsync_enabled = config.vsync;
 		wireframeState = false;
@@ -104,10 +35,12 @@ namespace KBT {
 		CreateDepthlDisableState();
 		CreateBlendState();
 
+		KBT_INFO("DirectX11 Launched");
+
 		return true;
 	}
 
-	void KBT::D3DRenderer::BeginFrame(float r, float g, float b, float a)
+	void KBT::D3DGraphicsContext::BeginFrame(float r, float g, float b, float a)
 	{
 		float color[4];
 
@@ -116,13 +49,13 @@ namespace KBT {
 		color[2] = b;
 		color[3] = a;
 
-		deviceContext->ClearRenderTargetView(renderTargetView, color);
-		deviceContext->ClearDepthStencilView(depthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
+		deviceContext->ClearRenderTargetView(renderTargetView.Get(), color);
+		deviceContext->ClearDepthStencilView(depthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
 
 		return;
 	}
 
-	void KBT::D3DRenderer::EndFrame()
+	void KBT::D3DGraphicsContext::EndFrame()
 	{
 		if (vsync_enabled)
 		{
@@ -136,50 +69,50 @@ namespace KBT {
 		return;
 	}
 
-	ID3D11Device* KBT::D3DRenderer::GetDevice()
+	ID3D11Device* KBT::D3DGraphicsContext::GetDevice()
 	{
-		return device;
+		return device.Get();
 	}
 
-	ID3D11DeviceContext* KBT::D3DRenderer::GetDeviceContext()
+	ID3D11DeviceContext* KBT::D3DGraphicsContext::GetDeviceContext()
 	{
-		return deviceContext;
+		return deviceContext.Get();
 	}
 
-	XMMATRIX KBT::D3DRenderer::GetProjectionMatrix()
+	XMMATRIX KBT::D3DGraphicsContext::GetProjectionMatrix()
 	{
 		return projectionMatrix;
 	}
 
-	XMMATRIX KBT::D3DRenderer::GetWorldMatrix()
+	XMMATRIX KBT::D3DGraphicsContext::GetWorldMatrix()
 	{
 		return worldMatrix;
 	}
 
-	XMMATRIX KBT::D3DRenderer::GetOrthoMatrix()
+	XMMATRIX KBT::D3DGraphicsContext::GetOrthoMatrix()
 	{
 		return orthoMatrix;
 	}
 
-	void D3DRenderer::setZBuffer(bool b)
+	void D3DGraphicsContext::setZBuffer(bool b)
 	{
 		zbufferState = b;
 		if (zbufferState)
 		{
-			deviceContext->OMSetDepthStencilState(depthStencilState, 1);
+			deviceContext->OMSetDepthStencilState(depthStencilState.Get(), 1);
 		}
 		else
 		{
-			deviceContext->OMSetDepthStencilState(depthDisabledStencilState, 1);
+			deviceContext->OMSetDepthStencilState(depthDisabledStencilState.Get(), 1);
 		}
 	}
 
-	bool D3DRenderer::getZBufferState()
+	bool D3DGraphicsContext::getZBufferState()
 	{
 		return zbufferState;
 	}
 
-	void D3DRenderer::setAlphaBlending(bool b)
+	void D3DGraphicsContext::setAlphaBlending(bool b)
 	{
 		alphaBlendState = b;
 
@@ -191,44 +124,44 @@ namespace KBT {
 
 		if (alphaBlendState)
 		{
-			deviceContext->OMSetBlendState(alphaEnableBlendingState, blendFactor, 0xffffffff);
+			deviceContext->OMSetBlendState(alphaEnableBlendingState.Get(), blendFactor, 0xffffffff);
 		}
 		else
 		{
-			deviceContext->OMSetBlendState(alphaDisableBlendingState, blendFactor, 0xffffffff);
+			deviceContext->OMSetBlendState(alphaDisableBlendingState.Get(), blendFactor, 0xffffffff);
 		}
 	}
 
-	bool D3DRenderer::getAlphaBlendingState()
+	bool D3DGraphicsContext::getAlphaBlendingState()
 	{
 		return alphaBlendState;
 	}
 
-	void KBT::D3DRenderer::SetWireframeMode(bool b)
+	void KBT::D3DGraphicsContext::SetWireframeMode(bool b)
 	{
 		wireframeState = b;
 		if (wireframeState)
 		{
-			deviceContext->RSSetState(rasterStateWF);
+			deviceContext->RSSetState(rasterStateWF.Get());
 		}
 		else
 		{
-			deviceContext->RSSetState(rasterState);
+			deviceContext->RSSetState(rasterState.Get());
 		}
 	}
 
-	bool KBT::D3DRenderer::GetWireframeState()
+	bool KBT::D3DGraphicsContext::GetWireframeState()
 	{
 		return wireframeState;
 	}
 
-	void D3DRenderer::setBackBufferRenderTarget()
+	void D3DGraphicsContext::setBackBufferRenderTarget()
 	{
-		deviceContext->OMSetRenderTargets(1, &renderTargetView, depthStencilView);
+		deviceContext->OMSetRenderTargets(1, renderTargetView.GetAddressOf(), depthStencilView.Get());
 		return;
 	}
 
-	void D3DRenderer::SetViewport(int width, int height)
+	void D3DGraphicsContext::SetViewport(int width, int height)
 	{
 		D3D11_VIEWPORT viewport{};
 		viewport.Width = static_cast<float>(width);
@@ -241,18 +174,20 @@ namespace KBT {
 		deviceContext->RSSetViewports(1, &viewport);
 	}
 
-	void D3DRenderer::resetViewport()
+	void D3DGraphicsContext::resetViewport()
 	{
 		deviceContext->RSSetViewports(1, &viewport);
 		return;
 	}
 
-	void KBT::D3DRenderer::CreateDevice()
+	void KBT::D3DGraphicsContext::CreateDevice()
 	{
 		D3D_FEATURE_LEVEL featureLevels[] = { D3D_FEATURE_LEVEL_11_1, D3D_FEATURE_LEVEL_11_0 };
 		UINT creationFlags = NULL;
 
-		HRESULT hr = CreateDXGIFactory1(__uuidof(IDXGIFactory1), (void**)(&pFactory));
+		HRESULT hr = CreateDXGIFactory1(
+			IID_PPV_ARGS(&pFactory)
+		);
 
 		UINT i = 0;
 		IDXGIAdapter1* pAdapter;
@@ -282,7 +217,7 @@ namespace KBT {
 		
 	}
 
-	void KBT::D3DRenderer::CreateSwapchain()
+	void KBT::D3DGraphicsContext::CreateSwapchain()
 	{
 		DXGI_SWAP_CHAIN_DESC swapChainDesc;
 		ZeroMemory(&swapChainDesc, sizeof(swapChainDesc));
@@ -307,10 +242,10 @@ namespace KBT {
 		swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 		swapChainDesc.Flags = 0;
 
-		HRESULT h = pFactory->CreateSwapChain(device, &swapChainDesc, &swapChain);
+		HRESULT h = pFactory->CreateSwapChain(device.Get(), &swapChainDesc, swapChain.GetAddressOf());
 	}
 
-	void KBT::D3DRenderer::CreateRenderTargetView()
+	void KBT::D3DGraphicsContext::CreateRenderTargetView()
 	{
 		ID3D11Texture2D* backBufferPtr;
 		swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (LPVOID*)&backBufferPtr);
@@ -319,7 +254,7 @@ namespace KBT {
 		backBufferPtr = 0;
 	}
 
-	void KBT::D3DRenderer::CreateDepthBuffer()
+	void KBT::D3DGraphicsContext::CreateDepthBuffer()
 	{
 		D3D11_TEXTURE2D_DESC depthBufferDesc;
 		ZeroMemory(&depthBufferDesc, sizeof(depthBufferDesc));
@@ -338,7 +273,7 @@ namespace KBT {
 		device->CreateTexture2D(&depthBufferDesc, NULL, &depthStencilBuffer);
 	}
 
-	void KBT::D3DRenderer::CreateStencilBuffer()
+	void KBT::D3DGraphicsContext::CreateStencilBuffer()
 	{
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc;
 
@@ -359,7 +294,7 @@ namespace KBT {
 		depthStencilDesc.BackFace.StencilFunc = D3D11_COMPARISON_ALWAYS;
 
 		device->CreateDepthStencilState(&depthStencilDesc, &depthStencilState);
-		deviceContext->OMSetDepthStencilState(depthStencilState, 1);
+		deviceContext->OMSetDepthStencilState(depthStencilState.Get(), 1);
 
 		D3D11_DEPTH_STENCIL_VIEW_DESC depthStencilViewDesc;
 		ZeroMemory(&depthStencilViewDesc, sizeof(depthStencilViewDesc));
@@ -367,11 +302,11 @@ namespace KBT {
 		depthStencilViewDesc.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 		depthStencilViewDesc.Texture2D.MipSlice = 0;
 
-		device->CreateDepthStencilView(depthStencilBuffer, &depthStencilViewDesc, &depthStencilView);
-		deviceContext->OMSetRenderTargets(1, &renderTargetView, depthStencilView);
+		device->CreateDepthStencilView(depthStencilBuffer.Get(), &depthStencilViewDesc, depthStencilView.GetAddressOf());
+		deviceContext->OMSetRenderTargets(1, renderTargetView.GetAddressOf(), depthStencilView.Get());
 	}
 
-	void KBT::D3DRenderer::CreateDefaultRasterState()
+	void KBT::D3DGraphicsContext::CreateDefaultRasterState()
 	{
 		D3D11_RASTERIZER_DESC rasterDesc;
 
@@ -386,11 +321,11 @@ namespace KBT {
 		rasterDesc.ScissorEnable = false;
 		rasterDesc.SlopeScaledDepthBias = 0.0f;
 
-		device->CreateRasterizerState(&rasterDesc, &rasterState);
-		deviceContext->RSSetState(rasterState);
+		device->CreateRasterizerState(&rasterDesc, rasterState.GetAddressOf());
+		deviceContext->RSSetState(rasterState.Get());
 
 		rasterDesc.FillMode = D3D11_FILL_WIREFRAME;
-		device->CreateRasterizerState(&rasterDesc, &rasterStateWF);
+		device->CreateRasterizerState(&rasterDesc, rasterStateWF.GetAddressOf());
 
 		viewport.Width = (float)screenWidth;
 		viewport.Height = (float)screenHeight;
@@ -411,7 +346,7 @@ namespace KBT {
 		orthoMatrix = XMMatrixOrthographicLH((float)screenWidth, (float)screenHeight, nearPlane, farPlane);
 	}
 
-	void KBT::D3DRenderer::CreateDepthlDisableState()
+	void KBT::D3DGraphicsContext::CreateDepthlDisableState()
 	{
 		D3D11_DEPTH_STENCIL_DESC depthDisabledStencilDesc;
 
@@ -432,10 +367,10 @@ namespace KBT {
 		depthDisabledStencilDesc.BackFace.StencilPassOp = D3D11_STENCIL_OP_KEEP;
 		depthDisabledStencilDesc.BackFace.StencilFunc = D3D11_COMPARISON_ALWAYS;
 
-		device->CreateDepthStencilState(&depthDisabledStencilDesc, &depthDisabledStencilState);
+		device->CreateDepthStencilState(&depthDisabledStencilDesc, depthDisabledStencilState.GetAddressOf());
 	}
 
-	void KBT::D3DRenderer::CreateBlendState()
+	void KBT::D3DGraphicsContext::CreateBlendState()
 	{
 		D3D11_BLEND_DESC blendStateDescription;
 		ZeroMemory(&blendStateDescription, sizeof(D3D11_BLEND_DESC));
@@ -448,9 +383,10 @@ namespace KBT {
 		blendStateDescription.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
 		blendStateDescription.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
 		blendStateDescription.RenderTarget[0].RenderTargetWriteMask = 0x0f;
-		device->CreateBlendState(&blendStateDescription, &alphaEnableBlendingState);
+		device->CreateBlendState(&blendStateDescription
+			, alphaEnableBlendingState.GetAddressOf());
 
 		blendStateDescription.RenderTarget[0].BlendEnable = FALSE;
-		device->CreateBlendState(&blendStateDescription, &alphaDisableBlendingState);
+		device->CreateBlendState(&blendStateDescription, alphaDisableBlendingState.GetAddressOf());
 	}
 }

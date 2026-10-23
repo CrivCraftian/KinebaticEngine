@@ -12,10 +12,10 @@ namespace KBT
         float screenNear = 0.1f;
     };
 
-    class Renderer
+    class GraphicsContext
     {
     public:
-        virtual ~Renderer() = default;
+        virtual ~GraphicsContext() = default;
 
         virtual bool Initialise(const RendererConfig& config) = 0;
 

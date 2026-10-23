@@ -1,7 +1,12 @@
-add_library(Kinebatic STATIC
-    src/Kinebatic.cpp
- "include/Kinebatic.h" "src/Application.cpp" "include/Application.h" "include/Core.h" "src/Core/Core.cpp"  "include/Window.h" "src/Core/Window.cpp" "include/Renderer/D3DRenderer.h" "src/Renderer/DirectX11/D3DRenderer.cpp" "include/KBTpch.h" "include/Renderer/Renderer.h" "src/Renderer/Renderer.cpp" "include/Renderer/RendererFactory.h" "src/Renderer/RendererFactory.cpp" "include/Core/KinebaticMath.h" "src/Core/KinebaticMath.cpp" "include/ECS/Transform.h" "include/Scene/SceneManager.h" "include/Scene/Scene.h" "include/Scene/SystemManager.h"  "include/ECS/Systems/BaseSystem.h" "include/Core/TimeManager.h")
+file(GLOB_RECURSE KINEBATIC_SOURCES
+    CONFIGURE_DEPENDS
+    src/*.cpp
+    include/*.h
+)
 
+add_library(Kinebatic STATIC
+    ${KINEBATIC_SOURCES}
+)
 target_include_directories(Kinebatic
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -22,8 +27,10 @@ find_package(EnTT CONFIG REQUIRED)
 find_package(Jolt CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 
-target_link_libraries(Kinebatic PRIVATE
+target_link_libraries(Kinebatic 
+PUBLIC
     EnTT::EnTT
+   PRIVATE
     Jolt::Jolt
     imgui::imgui
     d3d11
@@ -33,7 +40,7 @@ target_link_libraries(Kinebatic PRIVATE
 if(KBT_RENDERER_API STREQUAL "D3D11")
 
     target_sources(Kinebatic PRIVATE
-        src/Renderer/DirectX11/D3DRenderer.cpp
+        src/Renderer/DirectX11/D3DGraphicsContext.cpp
     )
 
     target_compile_definitions(Kinebatic PUBLIC

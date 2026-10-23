@@ -2,11 +2,19 @@
 
 #include <Windows.h>
 #include <Window.h>
-#include <Renderer/Renderer.h>
+#include <Renderer/GraphicsContext.h>
+
+#include <Core/TimeManager.h>
+
+#include <Scene/SceneManager.h>
 
 #include <memory>
 
 namespace KBT {
+	struct ApplicationDescription {
+		std::string Title;
+	};
+
 	class Application {
 	public:
 		Application();
@@ -27,8 +35,11 @@ namespace KBT {
 			HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 		Window m_window;
+		TimeManager m_timeManager;
 
-		std::unique_ptr<Renderer> renderer;
+		SceneManager m_sceneManager;
+
+		std::unique_ptr<GraphicsContext> renderer;
 
 	};
 

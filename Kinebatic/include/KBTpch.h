@@ -10,7 +10,4 @@
 #include <Windows.h>
 #include <stdexcept>
 
-// DirectX
-#include <d3d11.h>
-#include <dxgi.h>
-#include <DirectXMath.h>
+#include <Core/Logger.h>
