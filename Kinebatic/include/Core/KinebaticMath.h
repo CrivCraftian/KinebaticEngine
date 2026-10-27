@@ -1,6 +1,15 @@
 #pragma once
+#include <cmath>
 
 namespace KBT {
+	struct float2;
+	struct float3;
+	struct float4;
+
+	struct int2;
+	struct int3;
+	struct int4;
+
 	struct float2 {
 		float x = 0.f;
 		float y = 0.f;
@@ -88,35 +97,13 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator int2() const {
-			return {
-				static_cast<int>(x),
-				static_cast<int>(y)
-			};
-		}
-
-
-#ifdef KBT_RENDERER_D3D11
-#include <DirectXMath.h>
-
-		operator DirectX::XMFLOAT2() const {
-			return { x, y };
-		}
-#endif
+		operator int2() const;
 	};
 
 	struct float3 {
 		float x = 0.f;
 		float y = 0.f;
 		float z = 0.f;
-
-		const float MagSquared() {
-			return x * x + y * y + z * z;
-		}
-
-		const float Magnitude() {
-			return std::sqrt(x * x + y * y + z * z);
-		};
 
 		float MagSqaured() const {
 			return x * x + y * y + z * z;
@@ -203,21 +190,7 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator int3() const {
-			return {
-				static_cast<int>(x),
-				static_cast<int>(y),
-				static_cast<int>(z)
-			};
-		}
-
-#ifdef KBT_RENDERER_D3D11
-#include <DirectXMath.h>
-
-		operator DirectX::XMFLOAT3() const {
-			return { x, y, z };
-		}
-#endif
+		operator int3() const;
 	};
 
 	struct float4 {
@@ -311,22 +284,7 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator int4() const {
-			return {
-				static_cast<int>(x),
-				static_cast<int>(y),
-				static_cast<int>(z),
-				static_cast<int>(w)
-			};
-		}
-
-#ifdef KBT_RENDERER_D3D11
-#include <DirectXMath.h>
-
-		operator DirectX::XMFLOAT4() const {
-			return { x, y, z, w };
-		}
-#endif
+		operator int4() const;
 	};
 
 	struct int2 {
@@ -421,12 +379,7 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator float2() const {
-			return {
-				static_cast<float>(x),
-				static_cast<float>(y)
-			};
-		}
+		operator float2() const;
 	};
 
 	struct int3 {
@@ -529,13 +482,7 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator float3() const {
-			return {
-				static_cast<float>(x),
-				static_cast<float>(y),
-				static_cast<float>(z)
-			};
-		}
+		operator float3() const;
 	};
 
 
@@ -636,13 +583,30 @@ namespace KBT {
 			return !(*this == v);
 		}
 
-		operator float4() const {
-			return {
-				static_cast<float>(x),
-				static_cast<float>(y),
-				static_cast<float>(z),
-				static_cast<float>(w)
-			};
-		}
+		operator float4() const;
 	};
+
+	inline float2::operator int2() const {
+		return { static_cast<int>(x), static_cast<int>(y) };
+	}
+
+	inline float3::operator int3() const {
+		return { static_cast<int>(x), static_cast<int>(y), static_cast<int>(z) };
+	}
+
+	inline float4::operator int4() const {
+		return { static_cast<int>(x), static_cast<int>(y), static_cast<int>(z), static_cast<int>(w) };
+	}
+
+	inline int2::operator float2() const {
+		return { static_cast<float>(x), static_cast<float>(y) };
+	}
+
+	inline int3::operator float3() const {
+		return { static_cast<float>(x), static_cast<float>(y), static_cast<float>(z) };
+	}
+
+	inline int4::operator float4() const {
+		return { static_cast<float>(x), static_cast<float>(y), static_cast<float>(z), static_cast<float>(w) };
+	}
 }

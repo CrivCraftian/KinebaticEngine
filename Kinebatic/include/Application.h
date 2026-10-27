@@ -23,6 +23,9 @@ namespace KBT {
 		void init();
 		void Run();
 
+	protected:
+		void AddScene(std::unique_ptr<Scene> Scene);
+
 	private:
 		int screenWidth = 1920;
 		int screenHeight = 1080;

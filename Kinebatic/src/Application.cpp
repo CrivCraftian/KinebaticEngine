@@ -16,7 +16,7 @@ namespace KBT {
 
 	void Application::init()
 	{
-
+		m_sceneManager.LoadScene(0);
 	}
 
 	void Application::Run() {
@@ -57,6 +57,11 @@ namespace KBT {
 				renderer->EndFrame();
 			}
 		}
+	}
+
+	void Application::AddScene(std::unique_ptr<Scene> Scene)
+	{
+		m_sceneManager.AddScene(std::move(Scene));
 	}
 
 	LRESULT Application::MessageHandlerThunk(void* context, HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)

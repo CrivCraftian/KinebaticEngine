@@ -7,8 +7,6 @@
 
 #include <entt/entt.hpp>
 
-using namespace KBT::ECS;
-
 namespace KBT {
 	class SystemManager {
 	public:

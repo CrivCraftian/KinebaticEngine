@@ -4,12 +4,13 @@
 
 class MainScene : public KBT::Scene {
 public:
-	MainScene() {};
-	~MainScene() {};
+	MainScene();
+	~MainScene();
 
-	void Init() override {};
-	void Update(KBT::TimeManager* time) {};
-	void End() override {};
+	void Init() override;
+	void Update(KBT::TimeManager* time);
+	void End() override;
 	 
 private:
+	entt::entity triangle;
 };

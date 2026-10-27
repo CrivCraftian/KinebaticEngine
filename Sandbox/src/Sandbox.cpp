@@ -1,13 +1,10 @@
 #include <Kinebatic.h>
+#include <MainScene.h>
 
 class Sandbox : public KBT::Application {
 public:
 	Sandbox() {
-
-	}
-
-	~Sandbox() {
-
+		AddScene(std::make_unique<MainScene>());
 	}
 };
 

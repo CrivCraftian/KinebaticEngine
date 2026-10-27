@@ -3,7 +3,7 @@
 
 #include <typeindex>
 
-namespace KBT::ECS {
+namespace KBT {
 	class BaseSystem {
 	public:
 		virtual void init(entt::registry& reg) {};

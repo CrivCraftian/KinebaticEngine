@@ -9,6 +9,6 @@ target_link_libraries(Sandbox
 )
 
 target_include_directories(Sandbox
-    PUBLIC
+    PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )

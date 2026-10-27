@@ -14,7 +14,7 @@ target_include_directories(Kinebatic
 
 target_compile_definitions(Kinebatic
     PUBLIC
-        KBT_RENDERER_DRD11
+        KBT_RENDERER_D3D11
     PRIVATE
         KBT_BUILDING_ENGINE
 )

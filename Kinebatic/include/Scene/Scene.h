@@ -19,7 +19,7 @@ namespace KBT {
             virtual void Update(TimeManager* time);
             virtual void End();
 
-        private:
+        protected:
             SystemManager m_sysManager;
 
             entt::registry m_registry;
