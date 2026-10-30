@@ -11,7 +11,11 @@
 
 using namespace DirectX;
 
-namespace KBT {
+namespace KBT::D3D {
+	class D3DGraphicsContext;
+
+	extern D3DGraphicsContext* gD3DContext;
+
 	class D3DGraphicsContext final : public GraphicsContext {
 	public:
 		void* operator new(size_t i) {
@@ -51,6 +55,10 @@ namespace KBT {
 		void SetViewport(int width, int height) override;
 		void resetViewport();
 
+	protected:
+		virtual void CreateBufferImpl(Buffer* dest, off_t offset, size_t size, void* src) final override;
+		virtual void CreateBufferImpl(Buffer* dest, off_t offset, size_t size, std::function<void(void*)> WriterFunct) final override;
+
 	private:
 		void CreateDevice();
 		void CreateSwapchain();
@@ -61,7 +69,6 @@ namespace KBT {
 		void CreateDepthlDisableState();
 		void CreateBlendState();
 
-	protected:
 		bool vsync_enabled;
 		bool wireframe_enabled;
 		
