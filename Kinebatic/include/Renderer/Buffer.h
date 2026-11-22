@@ -1,6 +1,8 @@
 #pragma once
 #include <Renderer/GPUResource.h>
 
+#include <functional>
+
 namespace KBT {
 	enum class ShaderDataType {
 		Float = 4,

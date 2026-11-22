@@ -5,6 +5,8 @@
 	#include <Renderer/Backend/D3DGraphicsContext.h>
 #endif
 
+using namespace KBT::D3D;
+
 namespace KBT {
 	std::unique_ptr<GraphicsContext> RendererFactory::Create(Window& window)
 	{
