@@ -2,11 +2,19 @@
 #include <Window.h>
 #include <Renderer/RendererFactory.h>
 
+#include <Filesystem/DiskFileSystem.h>
+
 namespace KBT {
-	Application::Application() : m_window("Kinebatic Engine", &Application::MessageHandlerThunk, this, screenWidth, screenHeight, false),
+	Application::Application() : m_window("Kinebatic Engine", screenWidth, screenHeight, false),
 		m_timeManager(), 
 		m_sceneManager() 
 	{
+		basePath = SDL_GetBasePath();
+
+		m_vfs.Mount("gfx", std::make_unique<DiskFileSystem>(basePath / "Resources/gfx"));
+		m_vfs.Mount("sfx", std::make_unique<DiskFileSystem>(basePath / "Resources/sfx"));
+		m_vfs.Mount("model", std::make_unique<DiskFileSystem>(basePath / "Resources/models"));
+
 		renderer = RendererFactory::Create(m_window);
 	}
 
@@ -31,63 +39,26 @@ namespace KBT {
 			0.1f
 		};
 
-		renderer->Initialise(render_config);
-		if (!renderer) {
-			MessageBox(m_window.GetHandle(), "Could not initialise DirectX 11.", "Error", MB_OK);
-			exit(EXIT_FAILURE);
+		if (!renderer || !renderer->Initialise(render_config)) {
+			SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error",
+				"Could not initialise OpenGL.", nullptr);
+			return;
 		}
 
-		while (message.message != WM_QUIT)
-		{
+		while (!m_window.ShouldClose()) {
+			m_window.PollEvents();
+			m_timeManager.Update();
 
-			if (PeekMessage(&message, nullptr, 0, 0, PM_REMOVE))
-			{
-				TranslateMessage(&message);
-				DispatchMessage(&message);
-			}
-			else
-			{
-				m_timeManager.Update();
-				
-				renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
-				
-				// Scene Updates Go here
-				m_sceneManager.Update(&m_timeManager);
+			renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
+			m_sceneManager.Update(&m_timeManager);
+			renderer->EndFrame();
 
-				renderer->EndFrame();
-			}
+			m_window.SwapBuffers();
 		}
 	}
 
 	void Application::AddScene(std::unique_ptr<Scene> Scene)
 	{
 		m_sceneManager.AddScene(std::move(Scene));
-	}
-
-	LRESULT Application::MessageHandlerThunk(void* context, HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
-	{
-		auto* app = static_cast<Application*>(context);
-
-		return app->MessageHandler(
-			hwnd, message, wParam, lParam);
-	}
-
-	LRESULT Application::MessageHandler(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
-	{
-		switch (message) {
-		case WM_KEYDOWN:
-			// Handle key presses here.
-			return 0;
-
-		case WM_KEYUP:
-			// Handle key releases here.
-			return 0;
-
-		case WM_SIZE:
-			// Handle window resizing here.
-			break;
-		}
-
-		return DefWindowProc(hwnd, message, wParam, lParam);
 	}
 }

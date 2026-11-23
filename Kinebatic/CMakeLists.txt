@@ -5,12 +5,16 @@ file(GLOB_RECURSE KINEBATIC_SOURCES
 )
 
 add_library(Kinebatic STATIC
-    ${KINEBATIC_SOURCES}
-)
+    ${KINEBATIC_SOURCES})
 target_include_directories(Kinebatic
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+add_custom_command(TARGET Kinebatic POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:Kinebatic>/assets)
 
 target_compile_definitions(Kinebatic
     PUBLIC
@@ -26,6 +30,9 @@ target_precompile_headers(Kinebatic PRIVATE
 find_package(EnTT CONFIG REQUIRED)
 find_package(Jolt CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
+find_package(SDL3 CONFIG REQUIRED)
+find_package(glm CONFIG REQUIRED)
+find_package(glad CONFIG REQUIRED)
 
 target_link_libraries(Kinebatic 
 PUBLIC
@@ -33,27 +40,7 @@ PUBLIC
    PRIVATE
     Jolt::Jolt
     imgui::imgui
-    d3d11
-    dxgi
+    SDL3::SDL3
+    glm::glm
+    glad::glad
 )
-
-if(KBT_RENDERER_API STREQUAL "D3D11")
-
-    target_sources(Kinebatic PRIVATE
-        src/Renderer/DirectX11/D3DGraphicsContext.cpp
-    )
-
-    target_compile_definitions(Kinebatic PUBLIC
-        KBT_RENDERER_D3D11
-    )
-
-    target_link_libraries(Kinebatic PRIVATE
-        d3d11
-        dxgi
-    )
-else()
-
-    message(FATAL_ERROR
-        "Unsupported renderer: ${KBT_RENDERER_API}")
-
-endif()

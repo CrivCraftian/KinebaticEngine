@@ -1,31 +1,25 @@
 #pragma once
 
-#include <Windows.h>
+#include <Core.h>
+
+#include <sdl3/SDL.h>
 #include <string>
 
 namespace KBT {
-	using MessageHandler = LRESULT(CALLBACK*)(void*, HWND, UINT, WPARAM, LPARAM);
-
 	class Window {
-	public:
-		Window(const std::string& title, MessageHandler handler, void* context, int width, int height, bool fullscreen);
+	public: 
+		Window(const std::string& title, int width, int height, bool fullscreen);
 		~Window();
 
-		Window(const Window&) = delete;
-		Window& operator=(const Window&) = delete;
+		DISABLE_COPY_AND_MOVE(Window);
 
-		void Close();
-
-		HWND GetHandle() { return m_handle; };
+		void PollEvents();
+		void SwapBuffers() { SDL_GL_SwapWindow(m_window); };
+		bool ShouldClose() const { return m_shouldClose; };
 
 	private:
-		static LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
-
-		HWND m_handle = nullptr;
-		HINSTANCE instance;
-		LPCSTR applicationName = "KinebaticEngineWindow";
-		MessageHandler m_MessageHandler = nullptr;
-		void* m_MessageContext = nullptr;
-		bool fullscreen = false;
+		SDL_Window* m_window = nullptr;
+		SDL_GLContext m_context = nullptr;
+		bool m_shouldClose = false;
 	};
 }
