@@ -4,29 +4,25 @@
 
 #include <glad/glad.h>
 
-#include <Core.h>
+#include <Macros.h>
+
+#include <Resources/Resource.h>
 
 namespace KBT {
-	struct Vertex {
-		glm::vec3 position;
-		glm::vec3 normal;
-		glm::vec2 uv;
-	};
-
-	struct MeshData {
-		std::vector<Vertex> vertices;
-		std::vector<uint32_t> indices;
-	};
-
-	class Mesh {
+	class Mesh : public Resource {
 	public:
-		explicit Mesh(const MeshData& data);
-		~Mesh();
+		explicit Mesh(std::string path) : Resource(std::move(path)) {};
+		~Mesh() override {
+			if (IsLoaded()) Unload();};
 
 		DISABLE_COPY_AND_MOVE(Mesh);
 
 		void Bind() const { glBindVertexArray(m_vao); };
 		GLsizei IndexCount() const { return m_indexCount; }
+
+	protected:
+		void Load(const VirtualFileSystem& vfs) override;
+		void Unload() override;
 
 	private:
 		GLuint m_vao = 0, m_vbo = 0, m_ebo = 0;

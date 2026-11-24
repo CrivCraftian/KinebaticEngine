@@ -4,8 +4,11 @@
 
 #include <Filesystem/DiskFileSystem.h>
 
+#include <Core.h>
+
 namespace KBT {
 	Application::Application() : m_window("Kinebatic Engine", screenWidth, screenHeight, false),
+		m_resourceManager(m_vfs),
 		m_timeManager(), 
 		m_sceneManager() 
 	{
@@ -16,10 +19,16 @@ namespace KBT {
 		m_vfs.Mount("model", std::make_unique<DiskFileSystem>(basePath / "Resources/models"));
 
 		renderer = RendererFactory::Create(m_window);
+
+		Core::s_resources = &m_resourceManager;
+		Core::s_time = &m_timeManager;
+		Core::s_scenes = &m_sceneManager;
 	}
 
 	Application::~Application() {
-
+		Core::s_resources = nullptr;
+		Core::s_time = nullptr;
+		Core::s_scenes = nullptr;
 	}
 
 	void Application::init()
@@ -45,9 +54,16 @@ namespace KBT {
 			return;
 		}
 
+		m_resourceManager.Add<Mesh>("model/teapot.obj");
+
+		m_resourceManager.BeginScene();
+		Mesh& testMesh = m_resourceManager.Request<Mesh>("model/teapot.obj");
+		m_resourceManager.EndScene();
+
 		while (!m_window.ShouldClose()) {
 			m_window.PollEvents();
 			m_timeManager.Update();
+			m_resourceManager.Update();
 
 			renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
 			m_sceneManager.Update(&m_timeManager);

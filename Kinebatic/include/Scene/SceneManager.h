@@ -1,13 +1,12 @@
 #pragma once
-#include <Core.h>
+#include <Macros.h>
 
 #include <Core/TimeManager.h>
 
-#include <Scene/SystemManager.h>
-#include <Scene/Scene.h>
-
 #include <vector>
 #include <memory>
+
+#include <Scene/Scene.h>
 
 namespace KBT {
 	class SceneManager {

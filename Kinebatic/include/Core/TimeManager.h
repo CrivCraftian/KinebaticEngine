@@ -1,5 +1,5 @@
 #pragma once
-#include <Core.h>
+#include <Macros.h>
 #include <chrono>
 
 namespace KBT {

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <Application.h>
-
-namespace KBT
-{
-    Application* CreateApplication();
-}
+#include <Core.h>
+#include <Core/TimeManager.h>
+#include <Resources/ResourceManager.h>
+#include <Scene/SceneManager.h>
+#include <Scene/Scene.h>

@@ -1,5 +1,5 @@
 #pragma once
-#include <Core.h>
+#include <Macros.h>
 
 #include <ECS/Systems/BaseSystem.h>
 

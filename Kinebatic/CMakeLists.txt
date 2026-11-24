@@ -11,11 +11,6 @@ target_include_directories(Kinebatic
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-add_custom_command(TARGET Kinebatic POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        ${CMAKE_CURRENT_SOURCE_DIR}/assets
-        $<TARGET_FILE_DIR:Kinebatic>/assets)
-
 target_compile_definitions(Kinebatic
     PUBLIC
         KBT_RENDERER_D3D11
@@ -33,6 +28,7 @@ find_package(imgui CONFIG REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
 find_package(glm CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
+find_package(tinyobjloader CONFIG REQUIRED)
 
 target_link_libraries(Kinebatic 
 PUBLIC
@@ -43,4 +39,5 @@ PUBLIC
     SDL3::SDL3
     glm::glm
     glad::glad
+    tinyobjloader::tinyobjloader
 )

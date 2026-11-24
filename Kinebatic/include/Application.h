@@ -35,12 +35,12 @@ namespace KBT {
 		int screenWidth = 1920;
 		int screenHeight = 1080;
 
+		VirtualFileSystem m_vfs;
 		Window m_window;
 		TimeManager m_timeManager;
 		SceneManager m_sceneManager;
 		std::unique_ptr<GraphicsContext> renderer;
 		ResourceManager m_resourceManager;
-		VirtualFileSystem m_vfs;
 
 		std::filesystem::path basePath;
 	};

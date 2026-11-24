@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Core.h>
+#include <Macros.h>
 
 #include <sdl3/SDL.h>
 #include <string>

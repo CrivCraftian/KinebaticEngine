@@ -1,9 +1,11 @@
 #include <Resources/Mesh.h>
+#include <Resources/Loaders.h>
 
 namespace KBT {
-	Mesh::Mesh(const MeshData& data)
-		: m_indexCount(static_cast<GLsizei>(data.indices.size()))
+	void Mesh::Load(const VirtualFileSystem& vfs)
 	{
+		MeshData data = LoadMeshData(path(), vfs.ReadText(path()));
+
 		glGenVertexArrays(1, &m_vao);
 		glGenBuffers(1, &m_vbo);
 		glGenBuffers(1, &m_ebo);
@@ -24,12 +26,17 @@ namespace KBT {
 		glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, uv));
 
 		glBindVertexArray(0);
+
+		m_indexCount = static_cast<GLsizei>(data.indices.size());
 	}
 
-	Mesh::~Mesh()
+	void Mesh::Unload()
 	{
 		glDeleteBuffers(1, &m_vbo);
 		glDeleteBuffers(1, &m_ebo);
 		glDeleteVertexArrays(1, &m_vao);
+
+		m_vao = m_vbo = m_ebo = 0;
+		m_indexCount = 0;
 	}
 }
