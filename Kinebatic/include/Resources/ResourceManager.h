@@ -9,6 +9,8 @@
 #include <unordered_map>
 #include <typeindex>
 #include <memory>
+#include <initializer_list>
+#include <filesystem>
 
 #include <Filesystem/VirtualFileSystem.h>
 
@@ -18,6 +20,27 @@ namespace KBT {
 		explicit ResourceManager(VirtualFileSystem& vfs) : m_vfs(vfs) {};
 
 		DISABLE_COPY_AND_MOVE(ResourceManager);
+
+		void ToggleDebug() { m_debug = !m_debug; };
+
+		template<typename T>
+		void RegisterType(std::initializer_list<std::string> extensions, bool stripExtension = false) {
+			for (auto& ext : extensions) {
+				m_factories[ext] = [this, stripExtension](const std::string& path) { Add<T>(stripExtension 
+					? std::filesystem::path(path).replace_extension().generic_string() 
+					: path); };
+			}
+		}
+
+		void ScanMounts() {
+			m_vfs.ForEachFile([this](const std::string& path) {
+				auto it = m_factories.find(std::filesystem::path(path).extension().string());
+				if (it != m_factories.end()) { it->second(path); };
+				if (m_debug) {
+					KBT_INFO("Resource Manager: Scan registered " + path);
+				}
+				});
+		}
 
 		template<typename T>
 		T& Add(const std::string path) {
@@ -45,29 +68,12 @@ namespace KBT {
 		}
 
 		void EndScene() {
-			for (Resource* r : m_pending) {
-				if (!r->m_loaded) {
-					r->Load(m_vfs);
-					r->m_loaded = true;
-				}
-			}
-			m_pending.clear();
-			for (auto& [p, r] : m_resources) {
-				if (!r->m_needed && r->IsLoaded()) {
-					r->Unload();
-					r->m_loaded = false;
-				}
-			}
+			LoadPending();
+			UnloadUneeded();
 		}
 
 		void Update() {
-			for (Resource* r : m_pending) {
-				if (!r->m_loaded) {
-					r->Load(m_vfs);
-					r->m_loaded = true;
-				}
-			}
-			m_pending.clear();
+			LoadPending();
 		}
 
 	private:
@@ -78,10 +84,45 @@ namespace KBT {
 			return *t;
 		}
 
+		void LoadPending() {
+			for (Resource* r : m_pending) {
+				try {
+					if (r->m_loaded) continue;
+					r->Load(m_vfs);
+					r->m_loaded = true;
+
+					if (m_debug) {
+						KBT_INFO("Resource Manager: Loaded " + r->path());
+					}
+				}
+				catch (const std::exception& e) {
+					KBT_ERROR("Resource Manager: failed to load " + r->path() + ": " + e.what());
+				}
+			}
+			m_pending.clear();
+		}
+
+		void UnloadUneeded() {
+			for (auto& [path, r] : m_resources) {
+				if (r->m_needed || !r->m_loaded) continue;
+				r->Unload();
+				r->m_loaded = false;
+				if (m_debug) {
+					KBT_INFO("Resource Manager: Unloaded " + r->path());
+				}
+			}
+		}
+
 		std::string ReadTextFromFile(const std::string& path);
 
+
 		const VirtualFileSystem& m_vfs;
+
+		std::unordered_map<std::string, std::function<void(const std::string&)>> m_factories;
+
 		std::unordered_map<std::string, std::unique_ptr<Resource>> m_resources;
 		std::vector<Resource*> m_pending;
+
+		bool m_debug = false;
 	};
 }

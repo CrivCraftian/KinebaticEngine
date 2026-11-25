@@ -35,4 +35,15 @@ namespace KBT {
 		rel = path.substr(slash + 1);
 		return it->second.get();
 	}
+
+	void VirtualFileSystem::ForEachFile(const std::function<void(const std::string&)>& fn) const
+	{
+		for (auto& [name, fs] : m_mounts) {
+			std::vector <std::string> files;
+			fs->List(files);
+			for (auto& f : files) {
+				fn(name + "/" + f);
+			}
+		}
+	}
 }

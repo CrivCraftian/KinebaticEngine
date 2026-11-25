@@ -49,6 +49,7 @@ namespace KBT {
 
 		return out;
 	}
+
 	MeshData LoadMeshData(const std::string& path, const std::string& text)
 	{
 		const auto ext = std::filesystem::path(path).extension().string();

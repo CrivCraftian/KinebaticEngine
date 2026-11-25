@@ -3,6 +3,7 @@
 #include <memory>
 #include <unordered_map>
 #include <stdexcept>
+#include <functional>
 
 namespace KBT {
 	class VirtualFileSystem {
@@ -11,6 +12,7 @@ namespace KBT {
 		bool Exists(const std::string& path) const;
 		std::vector<std::byte> ReadFile(const std::string& path) const;
 		std::string ReadText(const std::string& path) const;
+		void ForEachFile(const std::function<void(const std::string&)>& fn) const;
 
 	private:
 		const FileSystem* Resolve(const std::string& path, std::string& rel) const;

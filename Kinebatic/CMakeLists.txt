@@ -33,11 +33,11 @@ find_package(tinyobjloader CONFIG REQUIRED)
 target_link_libraries(Kinebatic 
 PUBLIC
     EnTT::EnTT
+    glm::glm
    PRIVATE
     Jolt::Jolt
     imgui::imgui
     SDL3::SDL3
-    glm::glm
     glad::glad
     tinyobjloader::tinyobjloader
 )

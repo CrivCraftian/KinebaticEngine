@@ -2,6 +2,8 @@
 #include <glad/glad.h>
 #include <SDL3/SDL.h>
 
+#include <Resources/Shader.h>
+
 namespace KBT {
 	bool GLGraphicsContext::Initialise(const RendererConfig& config)
 	{
@@ -25,5 +27,13 @@ namespace KBT {
 	void GLGraphicsContext::SetViewport(int width, int height)
 	{
 		glViewport(0, 0, width, height);
+	}
+
+	void GLGraphicsContext::Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp)
+	{
+		shader.Use();
+		shader.SetMat4("uMVP", mvp);
+		mesh.Bind();
+		glDrawElements(GL_TRIANGLES, mesh.IndexCount(), GL_UNSIGNED_INT, nullptr);
 	}
 }

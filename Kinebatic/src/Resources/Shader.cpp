@@ -1,28 +1,14 @@
 #include <Resources/Shader.h>
 #include <KBTpch.h>
+#include <glm/gtc/type_ptr.hpp>
 
 namespace KBT {
-	Shader::Shader(const char* vertSrc, const char* fragSrc)
+	void Shader::SetMat4(const char* name, const glm::mat4& m) const
 	{
-		GLuint vs = Compile(GL_VERTEX_SHADER, vertSrc);
-		GLuint fs = Compile(GL_FRAGMENT_SHADER, fragSrc);
-
-		m_program = glCreateProgram();
-		glAttachShader(m_program, vs);
-		glAttachShader(m_program, fs);
-		glLinkProgram(m_program);
-
-		GLint ok;
-		glGetProgramiv(m_program, GL_LINK_STATUS, &ok);
-		if (!ok) {
-			char log[512];
-			glGetProgramInfoLog(m_program, 512, nullptr, log);
-			throw std::runtime_error(log);
-		}
-
-		glDeleteShader(vs);
-		glDeleteShader(fs);
+		GLint loc = glGetUniformLocation(m_program, name);
+		glUniformMatrix4fv(loc, 1, GL_FALSE, glm::value_ptr(m));
 	}
+
 	GLuint Shader::Compile(GLenum type, const char* src)
 	{
 		GLuint s = glCreateShader(type);
@@ -39,5 +25,40 @@ namespace KBT {
 		}
 
 		return s;
+	}
+
+	void Shader::Load(const VirtualFileSystem& vfs)
+	{
+		const std::string vertSrc = vfs.ReadText(path() + ".vert");
+		const std::string fragSrc = vfs.ReadText(path() + ".frag");
+
+		GLuint vs = Compile(GL_VERTEX_SHADER, vertSrc.c_str());
+		GLuint fs = 0;
+		try { fs = Compile(GL_FRAGMENT_SHADER, fragSrc.c_str()); }
+		catch (...) { glDeleteShader(vs); throw; }
+
+		GLuint program = glCreateProgram();
+		glAttachShader(program, vs);
+		glAttachShader(program, fs);
+		glLinkProgram(program);
+
+		glDeleteShader(vs);
+		glDeleteShader(fs);
+
+		GLint ok;
+		glGetProgramiv(program, GL_LINK_STATUS, &ok);
+		if (!ok) {
+			char log[512];
+			glGetProgramInfoLog(program, 512, nullptr, log);
+			glDeleteProgram(program);
+			throw std::runtime_error(log);
+		}
+		m_program = program;
+	}
+
+	void Shader::Unload()
+	{
+		glDeleteProgram(m_program);
+		m_program = 0;
 	}
 }

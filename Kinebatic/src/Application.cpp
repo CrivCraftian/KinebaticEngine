@@ -12,17 +12,26 @@ namespace KBT {
 		m_timeManager(), 
 		m_sceneManager() 
 	{
+		m_resourceManager.ToggleDebug();
+
 		basePath = SDL_GetBasePath();
 
 		m_vfs.Mount("gfx", std::make_unique<DiskFileSystem>(basePath / "Resources/gfx"));
 		m_vfs.Mount("sfx", std::make_unique<DiskFileSystem>(basePath / "Resources/sfx"));
 		m_vfs.Mount("model", std::make_unique<DiskFileSystem>(basePath / "Resources/models"));
+		m_vfs.Mount("shaders", std::make_unique<DiskFileSystem>(basePath / "Resources/shaders"));
 
-		renderer = RendererFactory::Create(m_window);
+		m_renderer = RendererFactory::Create(m_window);
 
 		Core::s_resources = &m_resourceManager;
 		Core::s_time = &m_timeManager;
 		Core::s_scenes = &m_sceneManager;
+		Core::s_graphics = m_renderer.get();
+
+		m_resourceManager.RegisterType<Mesh>({ ".obj" });
+		m_resourceManager.RegisterType<Shader>({ ".vert", ".frag"}, true);
+
+		m_resourceManager.ScanMounts();
 	}
 
 	Application::~Application() {
@@ -48,26 +57,20 @@ namespace KBT {
 			0.1f
 		};
 
-		if (!renderer || !renderer->Initialise(render_config)) {
+		if (!m_renderer || !m_renderer->Initialise(render_config)) {
 			SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error",
 				"Could not initialise OpenGL.", nullptr);
 			return;
 		}
-
-		m_resourceManager.Add<Mesh>("model/teapot.obj");
-
-		m_resourceManager.BeginScene();
-		Mesh& testMesh = m_resourceManager.Request<Mesh>("model/teapot.obj");
-		m_resourceManager.EndScene();
 
 		while (!m_window.ShouldClose()) {
 			m_window.PollEvents();
 			m_timeManager.Update();
 			m_resourceManager.Update();
 
-			renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
+			m_renderer->BeginFrame(0.1f, 0.1f, 0.15f, 1.0f);
 			m_sceneManager.Update(&m_timeManager);
-			renderer->EndFrame();
+			m_renderer->EndFrame();
 
 			m_window.SwapBuffers();
 		}

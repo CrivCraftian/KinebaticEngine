@@ -1,4 +1,5 @@
 #include <Scene/SceneManager.h>
+#include <Resources/ResourceManager.h>
 
 namespace KBT {
 	SceneManager::SceneManager()
@@ -14,8 +15,10 @@ namespace KBT {
 				p_activeScene->End();
 			}
 
+			Core::Resources().BeginScene();
 			p_activeScene = m_scenes[m_changeRequest.second].get();
 			p_activeScene->Init();
+			Core::Resources().EndScene();
 
 			m_changeRequest = { false, -1 };
 		}

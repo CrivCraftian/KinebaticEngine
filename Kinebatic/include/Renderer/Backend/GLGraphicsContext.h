@@ -10,5 +10,6 @@ namespace KBT {
 		void EndFrame() override;
 
 		void SetViewport(int width, int height) override;
+		void Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp);
 	};
 }
