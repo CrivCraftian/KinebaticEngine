@@ -23,6 +23,10 @@ namespace KBT {
 
 		void ToggleDebug() { m_debug = !m_debug; };
 
+		// Primarly used on application init
+		// Registers the types the resource manager will manage
+		// Strip exstension allows certain files (shader .vert .frag) to exist without extensions for special functionality.
+		// For example, one resource needing multiple files
 		template<typename T>
 		void RegisterType(std::initializer_list<std::string> extensions, bool stripExtension = false) {
 			for (auto& ext : extensions) {
@@ -32,6 +36,10 @@ namespace KBT {
 			}
 		}
 
+		// Used on project initialisiation to scan through all resources and load them into memory
+		// Not to be confused with loading of their data
+		// This is applied to all files in the Resource folder
+		// Only those with a registered exstension are added
 		void ScanMounts() {
 			m_vfs.ForEachFile([this](const std::string& path) {
 				auto it = m_factories.find(std::filesystem::path(path).extension().string());
@@ -42,6 +50,8 @@ namespace KBT {
 				});
 		}
 
+		// Adds resource to storage
+		// Doesn't load resource, essentially just creates the data holder
 		template<typename T>
 		T& Add(const std::string path) {
 			auto& slot = m_resources[path];
@@ -49,6 +59,10 @@ namespace KBT {
 			return Cast<T>(*slot, path);
 		}
 
+		// Used to activate data loading
+		// Used at the beginning of scenes to load the resources data to memory
+		// Can be used mid scene (don't tho)
+		// Returns reference to the requested resource
 		template<typename T>
 		T& Request(const std::string& path) {
 			if (!m_resources.contains(path)) {
@@ -61,22 +75,28 @@ namespace KBT {
 			return r;
 		};
 
+		// Clears resources to not needed so they can by cycled if not requested again
 		void BeginScene() {
 			for (auto& [p, r] : m_resources) {
 				r->m_needed = false;
 			}
 		}
 
+		// Ran at the end of scene init
+		// Loads all requested data
+		// Unloads the no longer needed
 		void EndScene() {
 			LoadPending();
 			UnloadUneeded();
 		}
 
+		// Loads any data that is requested during mid scene
 		void Update() {
 			LoadPending();
 		}
 
 	private:
+		// Casts resource to the generic type
 		template<typename T>
 		T& Cast(Resource& r, const std::string& path) {
 			T* t = dynamic_cast<T*>(&r);
@@ -84,6 +104,7 @@ namespace KBT {
 			return *t;
 		}
 
+		// Loads all resources requested still standing in queue
 		void LoadPending() {
 			for (Resource* r : m_pending) {
 				try {
@@ -102,6 +123,10 @@ namespace KBT {
 			m_pending.clear();
 		}
 
+		// Unloads no longer requested data
+		// Only called once per scene
+		// May make alterations later depending on how dynamic I need resource loading
+		// Will aim to have only used resources per scene
 		void UnloadUneeded() {
 			for (auto& [path, r] : m_resources) {
 				if (r->m_needed || !r->m_loaded) continue;

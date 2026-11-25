@@ -27,6 +27,8 @@ namespace KBT {
 		return s;
 	}
 
+	// Shaders load differently since they have seperate components
+	// The resource manager takes this into account
 	void Shader::Load(const VirtualFileSystem& vfs)
 	{
 		const std::string vertSrc = vfs.ReadText(path() + ".vert");

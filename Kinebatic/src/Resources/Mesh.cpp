@@ -2,6 +2,10 @@
 #include <Resources/Loaders.h>
 
 namespace KBT {
+	// As an example here, the approach of unloading and loading is clear
+	// The resource always exists but is only loaded when requested
+	// Preferrably on scene init
+	// Although they can be loaded mid scene
 	void Mesh::Load(const VirtualFileSystem& vfs)
 	{
 		MeshData data = LoadMeshData(path(), vfs.ReadText(path()));

@@ -1,5 +1,8 @@
 #pragma once
 
+// A more global access to engine systems
+// Not truly global but perhaps not the best approach
+// Although very useful for commonly used systems
 namespace KBT {
 	class ResourceManager;
 	class TimeManager;

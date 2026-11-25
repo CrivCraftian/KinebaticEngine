@@ -13,10 +13,26 @@ void RenderSystem::init(entt::registry& reg)
 
 void RenderSystem::Update(float deltaTime, entt::registry& reg)
 {
-	glm::mat4 proj = glm::perspective(glm::radians(60.f), 16.f / 9.f, 0.1f, 100.f);
-	glm::mat4 cam = glm::translate(glm::mat4(1.f), glm::vec3(0, 0, -4));
-	glm::mat4 viewProj = proj * cam;
+	glm::mat4 viewProj(1.f);
+	bool cameraPresent = false;
 
+	// Scene cameras
+	auto cameras = reg.view<KBT::TransformComponent, CameraComponent>();
+	for (auto [entity, t, cam] : cameras.each()) {
+		if (!cam.Primary) continue;
+
+		glm::mat4 world = glm::translate(glm::mat4(1.f), t.Translation)
+			* glm::mat4_cast(glm::quat(t.Rotation));
+
+		glm::mat4 proj = glm::perspective(glm::radians(cam.FOV), KBT::Core::Graphics().GetAspect(), cam.Near, cam.Far);
+
+		viewProj = proj * glm::inverse(world);
+		cameraPresent = true;
+	}
+
+	if (!cameraPresent) return;
+
+	// Mesh Renderer Components to Draw through graphics context
 	auto view = reg.view<KBT::TransformComponent, MeshRenderer>();
 	for (auto [entity, t, mr] : view.each()) {
 		if (!mr.mesh || !mr.material.shader) continue;

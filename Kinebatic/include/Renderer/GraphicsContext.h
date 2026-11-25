@@ -26,6 +26,8 @@ namespace KBT
 
         virtual void BeginFrame(float r, float g, float b, float a) = 0;
         virtual void EndFrame() = 0;
+        
+        virtual float GetAspect() const = 0;
         virtual void SetViewport(int width, int height) = 0;
 
         virtual void Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp) = 0;

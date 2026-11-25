@@ -14,6 +14,13 @@ struct MeshRenderer {
 	Material material;
 };
 
+struct CameraComponent {
+	float FOV = 60.f;
+	float Near = 0.1f;
+	float Far = 1000.f;
+	bool Primary = true;
+};
+
 class RenderSystem : public KBT::BaseSystem {
 public:
 	void init(entt::registry& reg) override;

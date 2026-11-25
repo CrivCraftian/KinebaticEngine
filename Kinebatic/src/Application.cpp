@@ -16,6 +16,7 @@ namespace KBT {
 
 		basePath = SDL_GetBasePath();
 
+		// Mounts folders in Resources
 		m_vfs.Mount("gfx", std::make_unique<DiskFileSystem>(basePath / "Resources/gfx"));
 		m_vfs.Mount("sfx", std::make_unique<DiskFileSystem>(basePath / "Resources/sfx"));
 		m_vfs.Mount("model", std::make_unique<DiskFileSystem>(basePath / "Resources/models"));
@@ -23,14 +24,18 @@ namespace KBT {
 
 		m_renderer = RendererFactory::Create(m_window);
 
+		// Set's core globals
 		Core::s_resources = &m_resourceManager;
 		Core::s_time = &m_timeManager;
 		Core::s_scenes = &m_sceneManager;
 		Core::s_graphics = m_renderer.get();
 
+		// Registers data types
+		// Will likely move this
 		m_resourceManager.RegisterType<Mesh>({ ".obj" });
 		m_resourceManager.RegisterType<Shader>({ ".vert", ".frag"}, true);
 
+		// Scans resources to initialisation
 		m_resourceManager.ScanMounts();
 	}
 
@@ -48,6 +53,7 @@ namespace KBT {
 	void Application::Run() {
 		MSG message{};
 
+		// Render Configuration
 		RendererConfig render_config{
 			screenWidth,
 			screenHeight,

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Scene/Scene.h>
+#include <ECS/Transform.h>
 
 class MainScene : public KBT::Scene {
 public:
@@ -12,5 +13,7 @@ public:
 	void End() override;
 	 
 private:
-	entt::entity triangle;
+	entt::entity triangle, camera;
+
+	KBT::TransformComponent* t;
 };
