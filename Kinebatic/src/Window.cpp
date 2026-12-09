@@ -32,10 +32,12 @@ namespace KBT {
 		SDL_Quit();
 	}
 
-	void Window::PollEvents() {
+	void Window::PollEvents(const std::function<void(const SDL_Event&>& onEvent) {
 		SDL_Event e;
 		while (SDL_PollEvent(&e)) {
 			if (e.type == SDL_EVENT_QUIT) m_shouldClose = true;
+
+			onEvent(e);
 		}
 	}
 }

@@ -70,7 +70,10 @@ namespace KBT {
 		}
 
 		while (!m_window.ShouldClose()) {
-			m_window.PollEvents();
+			m_inputManager.BeginFrame();
+			m_window.PollEvents([this](const SDL_Event& e) {
+				m_inputManager.ProcessEvent(e);
+				});
 			m_timeManager.Update();
 			m_resourceManager.Update();
 

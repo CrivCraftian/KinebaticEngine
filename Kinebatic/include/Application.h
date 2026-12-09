@@ -7,6 +7,7 @@
 #include <Renderer/GraphicsContext.h>
 
 #include <Core/TimeManager.h>
+#include <Core/Input.h>
 
 #include <Scene/SceneManager.h>
 
@@ -40,6 +41,7 @@ namespace KBT {
 		ResourceManager m_resourceManager;
 		TimeManager m_timeManager;
 		SceneManager m_sceneManager;
+		InputManager m_inputManager;
 		std::unique_ptr<GraphicsContext> m_renderer;
 
 		std::filesystem::path basePath;

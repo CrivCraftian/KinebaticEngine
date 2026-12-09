@@ -5,7 +5,7 @@ file(GLOB_RECURSE KINEBATIC_SOURCES
 )
 
 add_library(Kinebatic STATIC
-    ${KINEBATIC_SOURCES})
+    ${KINEBATIC_SOURCES} "src/Core/Input.cpp" "include/Core/Input.h" "include/Input/ActionMapper.h" "src/Input/ActionMapper.cpp")
 target_include_directories(Kinebatic
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include

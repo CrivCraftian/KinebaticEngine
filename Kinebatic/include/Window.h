@@ -4,6 +4,7 @@
 
 #include <sdl3/SDL.h>
 #include <string>
+#include <functional>
 
 namespace KBT {
 	class Window {
@@ -13,7 +14,7 @@ namespace KBT {
 
 		DISABLE_COPY_AND_MOVE(Window);
 
-		void PollEvents();
+		void PollEvents(const std::function<void(const SDL_Event&)>& onEvent);
 		void SwapBuffers() { SDL_GL_SwapWindow(m_window); };
 		bool ShouldClose() const { return m_shouldClose; };
 

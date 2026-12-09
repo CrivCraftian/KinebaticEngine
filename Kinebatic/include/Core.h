@@ -8,6 +8,7 @@ namespace KBT {
 	class TimeManager;
 	class SceneManager;
 	class GraphicsContext;
+	class InputManager;
 
 	class Core {
 	public:
@@ -15,6 +16,7 @@ namespace KBT {
 		static TimeManager& Time() { return *s_time; };
 		static SceneManager& Scenes() { return *s_scenes; };
 		static GraphicsContext& Graphics() { return *s_graphics; };
+		static InputManager& Input() { return *s_input; };
 
 	private:
 		friend class Application;
@@ -22,5 +24,6 @@ namespace KBT {
 		static inline TimeManager* s_time = nullptr;
 		static inline SceneManager* s_scenes = nullptr;
 		static inline GraphicsContext* s_graphics = nullptr;
+		static inline InputManager* s_input = nullptr;
 	};
 }
