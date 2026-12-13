@@ -7,6 +7,7 @@
 #include <memory>
 
 #include <Scene/Scene.h>
+#include <Scene/GameEnvironment.h>
 
 namespace KBT {
 	class SceneManager {
@@ -27,5 +28,8 @@ namespace KBT {
 		std::pair<bool, int> m_changeRequest;
 
 		Scene* p_activeScene = nullptr;
+
+		// Game layer outside of scene
+		std::unique_ptr<GameEnvironment> m_gameEnvironment;
 	};
 }

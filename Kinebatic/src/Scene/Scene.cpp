@@ -1,8 +1,10 @@
 #include <Scene/Scene.h>
+#include <ECS/Systems/ActionSystem.h>
 
 namespace KBT {
-    Scene::Scene()
+    Scene::Scene() : m_sysManager(Game())
     {
+
     }
 
     Scene::~Scene()
@@ -11,7 +13,7 @@ namespace KBT {
 
     void Scene::Init()
     {
-
+        m_sysManager.AddSystem(std::make_unique<ActionSystem>());
     }
 
     void Scene::Update(TimeManager* time)
@@ -21,5 +23,6 @@ namespace KBT {
 
     void Scene::End()
     {
+        m_sysManager.End();
     } 
 }

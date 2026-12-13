@@ -2,14 +2,17 @@
 #include <algorithm>
 
 namespace KBT {
-	SystemManager::SystemManager()
-	{
-
-	}
 
 	KBT::SystemManager::~SystemManager()
 	{
 
+	}
+
+	void SystemManager::init(entt::registry& reg)
+	{
+		for (auto& s : m_systems) {
+			s->init(reg);
+		}
 	}
 
 	void SystemManager::Update(TimeManager* time, entt::registry& reg)
@@ -19,8 +22,16 @@ namespace KBT {
 		}
 	}
 
+	void SystemManager::End()
+	{
+		for (auto& s : m_systems) {
+			s->end();
+		}
+	}
+
 	void SystemManager::AddSystem(std::unique_ptr<BaseSystem> system)
 	{
+		system->m_gameContext = m_gameContext;
 		m_systems.push_back(std::move(system));
 	}
 

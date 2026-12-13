@@ -4,6 +4,11 @@
 
 #include <array>
 #include <unordered_map>
+#include <functional>
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <vector>
 
 namespace KBT {
 	class InputManager;

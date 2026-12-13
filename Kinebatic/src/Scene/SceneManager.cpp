@@ -4,19 +4,26 @@
 namespace KBT {
 	SceneManager::SceneManager()
 	{
+		m_gameEnvironment = std::make_unique<GameEnvironment>();
 	}
+
 	SceneManager::~SceneManager()
 	{
+
 	}
+
 	void SceneManager::Update(TimeManager* time)
 	{
 		if (m_changeRequest.first) {
 			if (p_activeScene) {
 				p_activeScene->End();
+				p_activeScene->m_Game = nullptr;
 			}
+
 
 			Core::Resources().BeginScene();
 			p_activeScene = m_scenes[m_changeRequest.second].get();
+			p_activeScene->SetGameContext(m_gameEnvironment.get());
 			p_activeScene->Init();
 			Core::Resources().EndScene();
 
@@ -24,6 +31,7 @@ namespace KBT {
 		}
 
 		if (p_activeScene) {
+			m_gameEnvironment->Update(time);
 			p_activeScene->Update(time);
 		}
 	}

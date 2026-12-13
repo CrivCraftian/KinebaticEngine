@@ -3,6 +3,8 @@
 
 #include <typeindex>
 
+#include <Scene/GameEnvironment.h>
+
 namespace KBT {
 	class BaseSystem {
 	public:
@@ -12,5 +14,13 @@ namespace KBT {
 		virtual void Update(float deltaTime, entt::registry& reg) = 0;
 
 		std::type_index GetType() const { return typeid(*this); };
+
+	protected:
+		GameEnvironment* GameContext() { return m_gameContext; };
+
+	private:
+		friend class SystemManager;
+
+		GameEnvironment* m_gameContext = nullptr;
 	};
 }

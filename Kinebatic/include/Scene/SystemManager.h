@@ -7,19 +7,27 @@
 
 #include <entt/entt.hpp>
 
+#include <Scene/GameEnvironment.h>
+
 namespace KBT {
 	class SystemManager {
 	public:
 		DISABLE_COPY_AND_MOVE(SystemManager);
 
-		SystemManager();
+		SystemManager(GameEnvironment* gameContext) {};
 		~SystemManager();
 
+		void init(entt::registry& reg);
 		void Update(TimeManager* time, entt::registry& reg);
+		void End();
 
 		void AddSystem(std::unique_ptr<BaseSystem> system);
 		void RemoveSystem(std::type_index type);
+
+		void SetGameContext(GameEnvironment* gameContext) { m_gameContext = gameContext; };
 	private:
 		std::vector<std::unique_ptr<BaseSystem>> m_systems;
+
+		GameEnvironment* m_gameContext = nullptr;
 	};
 }

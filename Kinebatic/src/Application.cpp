@@ -28,6 +28,7 @@ namespace KBT {
 		Core::s_resources = &m_resourceManager;
 		Core::s_time = &m_timeManager;
 		Core::s_scenes = &m_sceneManager;
+		Core::s_input = &m_inputManager;
 		Core::s_graphics = m_renderer.get();
 
 		// Registers data types
@@ -43,6 +44,8 @@ namespace KBT {
 		Core::s_resources = nullptr;
 		Core::s_time = nullptr;
 		Core::s_scenes = nullptr;
+		Core::s_input = nullptr;
+		Core::s_graphics = nullptr;
 	}
 
 	void Application::init()
@@ -74,6 +77,7 @@ namespace KBT {
 			m_window.PollEvents([this](const SDL_Event& e) {
 				m_inputManager.ProcessEvent(e);
 				});
+			m_inputManager.Update();
 			m_timeManager.Update();
 			m_resourceManager.Update();
 
