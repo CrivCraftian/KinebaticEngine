@@ -4,6 +4,8 @@
 
 #include <Filesystem/DiskFileSystem.h>
 
+#include <Resources/Texture.h>
+
 #include <Core.h>
 
 namespace KBT {
@@ -35,6 +37,7 @@ namespace KBT {
 		// Will likely move this
 		m_resourceManager.RegisterType<Mesh>({ ".obj" });
 		m_resourceManager.RegisterType<Shader>({ ".vert", ".frag"}, true);
+		m_resourceManager.RegisterType<Texture>({ ".png", ".jpg", ".jpeg", ".tga" });
 
 		// Scans resources to initialisation
 		m_resourceManager.ScanMounts();

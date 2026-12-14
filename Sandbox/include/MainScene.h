@@ -13,7 +13,7 @@ public:
 	void End() override;
 	 
 private:
-	entt::entity triangle, camera;
+	entt::entity triangle, camera, sun;
 
 	KBT::TransformComponent* t;
 };

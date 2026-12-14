@@ -11,6 +11,9 @@ namespace KBT {
 		if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) return false;
 		SetViewport(config.screenWidth, config.screenHeight);
 		glEnable(GL_DEPTH_TEST);
+		glEnable(GL_CULL_FACE);
+		glCullFace(GL_BACK);
+		glFrontFace(GL_CCW);
 
 		return true;
 	}
@@ -40,10 +43,26 @@ namespace KBT {
 	}
 
 	// Will be a universal draw function, Used by rendering systems that interface with the scene directly
-	void GLGraphicsContext::Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp)
+	void GLGraphicsContext::DrawMesh(const Mesh& mesh, const Material& mat, const glm::mat4& model)
 	{
-		shader.Use();
-		shader.SetMat4("uMVP", mvp);
+		const Shader& s = *mat.shader;
+
+		s.Use();
+		s.SetMat4("uModel", model);
+		s.SetMat4("uViewProj", m_frame.viewProj);
+		s.SetMat3("uNormalMat", glm::transpose(glm::inverse(glm::mat3(model))));
+		s.SetVec3("uLightDir", m_frame.lightDir);
+		s.SetVec3("uLightColour", m_frame.lightColour);
+		s.SetVec3("uAmbient", m_frame.ambient);
+		s.SetVec3("uTint", mat.tint);
+
+		const bool hasTex = mat.albedo && mat.albedo->IsLoaded();
+		s.SetInt("uHasAlbedo", hasTex ? 1 : 0);
+		if (hasTex) {
+			mat.albedo->Bind(0);
+			s.SetInt("uAlbedo", 0);
+		}
+
 		mesh.Bind();
 		glDrawElements(GL_TRIANGLES, mesh.IndexCount(), GL_UNSIGNED_INT, nullptr);
 	}

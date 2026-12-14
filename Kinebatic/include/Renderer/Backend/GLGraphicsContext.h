@@ -11,9 +11,12 @@ namespace KBT {
 
 		float GetAspect() const override;
 		void SetViewport(int width, int height) override;
-		void Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp);
+		void DrawMesh(const Mesh& mesh, const Material& mat, const glm::mat4& model);
+		void SetFrame(const FrameData& f) { m_frame = f; };
 
 	private:
+		FrameData m_frame;
+
 		int m_width = 1, m_height = 1;
 	};
 }

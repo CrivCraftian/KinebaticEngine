@@ -2,16 +2,14 @@
 
 #include <Resources/Mesh.h>
 #include <Resources/Shader.h>
+#include <Resources/Texture.h>
+#include <Resources/Material.h>
 
 #include <ECS/Systems/BaseSystem.h>
 
-struct Material {
-	KBT::Shader* shader = nullptr;
-};
-
 struct MeshRenderer {
 	KBT::Mesh* mesh = nullptr;
-	Material material;
+	KBT::Material material;
 };
 
 struct CameraComponent {

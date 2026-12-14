@@ -9,6 +9,9 @@
 
 #include <ActionBehaviours.h>
 #include <ECS/ActionListener.h>
+#include <ECS/Light.h>
+
+#include <Resources/Material.h>
 
 MainScene::MainScene()
 {
@@ -24,20 +27,25 @@ void MainScene::Init()
 {
 	Scene::Init();
 
+	auto& res = KBT::Core::Resources();
+
 	KBT::ActionID Jump = Game()->Action().Declare("Jump");
-	Game()->Action().Bind(SDL_SCANCODE_SPACE, Jump);
+	Game()->Action().Bind(SDL_SCANCODE_SPACE, Jump, KBT::InputType::Held);
 
 	constexpr KBT::BehaviourID PlayerJump = KBT::MakeBehaviour("PlayerJump");
 	Game()->Behaviour().Register(PlayerJump, ABT::Behaviours::playerJump);
 
 	triangle = KBT::ECS::CreateEntity(m_registry);
 	camera = KBT::ECS::CreateEntity(m_registry);
+	sun = KBT::ECS::CreateEntity(m_registry);
+
+	m_registry.emplace<KBT::DirectionalLight>(sun);
 
 	t = &m_registry.emplace<KBT::TransformComponent>(camera);
 	m_registry.emplace<CameraComponent>(camera, 90.f, 1.f, 1000.f, true);
 
 	m_registry.emplace<KBT::TransformComponent>(triangle);
-	m_registry.emplace<MeshRenderer>(triangle, &KBT::Core::Resources().Request<KBT::Mesh>("model/teapot.obj"), Material{&KBT::Core::Resources().Request<KBT::Shader>("shaders/basic")});
+	m_registry.emplace<MeshRenderer>(triangle, &res.Request<KBT::Mesh>("model/Cube.obj"), KBT::Material{ &res.Request<KBT::Shader>("shaders/basic"), &res.Request<KBT::Texture>("gfx/Megamind.jpg")});
 	m_registry.emplace<KBT::ActionListener>(triangle, KBT::ActionListener{ { { Jump, PlayerJump } } });
 }
 

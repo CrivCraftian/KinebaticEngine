@@ -2,7 +2,7 @@
 #include <functional>
 
 #include <Resources/Mesh.h>
-#include <Resources/Shader.h>
+#include <Resources/Material.h>
 #include <glm/glm.hpp>
 
 namespace KBT
@@ -15,6 +15,13 @@ namespace KBT
         bool fullscreen = false;
         float screenDepth = 200.0f;
         float screenNear = 0.1f;
+    };
+
+    struct FrameData {
+        glm::mat4 viewProj{ 1.f };
+        glm::vec3 lightDir{ -0.4f, -1.f, -0.3f };
+        glm::vec3 lightColour{ 1.f };
+        glm::vec3 ambient{ 0.15f };
     };
 
     class GraphicsContext
@@ -30,7 +37,8 @@ namespace KBT
         virtual float GetAspect() const = 0;
         virtual void SetViewport(int width, int height) = 0;
 
-        virtual void Draw(const Mesh& mesh, const Shader& shader, const glm::mat4& mvp) = 0;
+        virtual void SetFrame(const FrameData& f) = 0;
+        virtual void DrawMesh(const Mesh& mesh, const Material& mat, const glm::mat4& model) = 0;
 
     protected:
     };

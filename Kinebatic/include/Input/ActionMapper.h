@@ -21,18 +21,26 @@ namespace KBT {
 		return static_cast<ActionID>(h);
 	}
 
+	enum class InputType {
+		Press,
+		Held,
+		Release
+	};
+
 	struct ConsumedAction {
 		ActionID action;
+		InputType inputType;
 		bool stillHeld = false;
 		float heldTime = 0.f;
 	};
+
 
 	class ActionMapper {
 	public:
 		ActionID Declare(std::string_view name);
 		std::string_view NameOf(ActionID id) const;
 
-		void Bind(SDL_Scancode key, ActionID id);
+		void Bind(SDL_Scancode key, ActionID id, InputType type = InputType::Press);
 		void Unbind(SDL_Scancode key, ActionID id);
 
 		void Update(const InputManager& input, float dt);
@@ -46,9 +54,14 @@ namespace KBT {
 			float sinceRelease = 0.f;
 		};
 
+		struct Binding {
+			ActionID id;
+			InputType type;
+		};
+
 		std::unordered_map<ActionID, std::string> m_names;
 		std::vector<Pending> m_pending;
-		std::array<std::vector<ActionID>, SDL_SCANCODE_COUNT> m_byKey;
+		std::array<std::vector<Binding>, SDL_SCANCODE_COUNT> m_byKey;
 		float m_bufferWindow = 0.15f;
 	};
 }

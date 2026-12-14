@@ -1,5 +1,8 @@
+#define STB_IMAGE_IMPLEMENTATION
 #include <Resources/Loaders.h>
 #include <filesystem>
+
+#include <stb_image.h>
 
 namespace KBT {
 	// Parses OBJ data to a MeshData struct, stored inside the mesh resource
@@ -62,5 +65,19 @@ namespace KBT {
 		const auto ext = std::filesystem::path(path).extension().string();
 		if (ext == ".obj") return ParseOBJ(text);
 		throw std::runtime_error("Unsupported mesh format: " + path);
+	}
+
+	ImageData LoadImageData(const std::string& path, const std::vector<std::byte>& bytes) {
+		stbi_set_flip_vertically_on_load(1);
+		int w = 0, h = 0, ch = 0;
+		stbi_uc* px = stbi_load_from_memory(reinterpret_cast<const stbi_uc*>(bytes.data()),
+			static_cast<int>(bytes.size()), &w, &h, &ch, 4);
+		if (!px) throw std::runtime_error(path + ": " + stbi_failure_reason());
+
+		ImageData out;
+		out.width = w; out.height = h; out.channels = 4;
+		out.pixels.assign(px, px + static_cast<size_t>(w) * h * 4);
+		stbi_image_free(px);
+		return out;
 	}
 }

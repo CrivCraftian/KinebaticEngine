@@ -9,6 +9,23 @@ namespace KBT {
 		glUniformMatrix4fv(loc, 1, GL_FALSE, glm::value_ptr(m));
 	}
 
+	void Shader::SetMat3(const char* name, const glm::mat3& m) const
+	{
+		GLint loc = glGetUniformLocation(m_program, name);
+		glUniformMatrix3fv(loc, 1, GL_FALSE, glm::value_ptr(m));
+	}
+
+	void Shader::SetVec3(const char* name, const glm::vec3& v) const {
+		GLint loc = glGetUniformLocation(m_program, name);
+		glUniform3fv(loc, 1, glm::value_ptr(v));
+	}
+
+	void Shader::SetInt(const char* name, const int i) const
+	{
+		GLint loc = glGetUniformLocation(m_program, name);
+		glUniform1i(loc, i);
+	}
+
 	GLuint Shader::Compile(GLenum type, const char* src)
 	{
 		GLuint s = glCreateShader(type);

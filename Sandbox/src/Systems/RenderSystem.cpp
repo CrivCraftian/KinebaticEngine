@@ -1,5 +1,6 @@
 #include <Systems/RenderSystem.h>
 #include <ECS/Transform.h>
+#include <ECS/Light.h>
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
@@ -13,6 +14,8 @@ void RenderSystem::init(entt::registry& reg)
 
 void RenderSystem::Update(float deltaTime, entt::registry& reg)
 {
+	KBT::FrameData frameData;
+
 	glm::mat4 viewProj(1.f);
 	bool cameraPresent = false;
 
@@ -32,6 +35,16 @@ void RenderSystem::Update(float deltaTime, entt::registry& reg)
 
 	if (!cameraPresent) return;
 
+	frameData.viewProj = viewProj;
+	
+	for (auto [e, light] : reg.view<KBT::DirectionalLight>().each()) {
+		frameData.lightDir = glm::normalize(light.direction);
+		frameData.lightColour = light.colour * light.intensity;
+		break;
+	}
+
+	KBT::Core::Graphics().SetFrame(frameData);
+
 	// Mesh Renderer Components to Draw through graphics context
 	auto view = reg.view<KBT::TransformComponent, MeshRenderer>();
 	for (auto [entity, t, mr] : view.each()) {
@@ -42,7 +55,7 @@ void RenderSystem::Update(float deltaTime, entt::registry& reg)
 			* glm::mat4_cast(glm::quat(t.Rotation))
 			* glm::scale(glm::mat4(1.f), t.Scale);
 
-		KBT::Core::Graphics().Draw(*mr.mesh, *mr.material.shader, viewProj * model);
+		KBT::Core::Graphics().DrawMesh(*mr.mesh, mr.material, model);
 	}
 }
 
