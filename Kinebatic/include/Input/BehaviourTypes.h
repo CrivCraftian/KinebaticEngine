@@ -4,6 +4,7 @@
 #include <functional>
 
 #include <entt/entt.hpp>
+#include <glm/glm.hpp>
 
 namespace KBT {
 	class GameEnvironment;
@@ -24,5 +25,14 @@ namespace KBT {
 		GameEnvironment&		game;
 	};
 
+	struct BehaviourAxisContext {
+		entt::entity			self;
+		glm::vec2				value;
+		float					dt;
+		entt::registry&			reg;
+		GameEnvironment&		game;
+	};
+
 	using BehaviourHandler = bool(*)(BehaviourContext&);
+	using BehaviourAxisHandler = void(*)(BehaviourAxisContext&);
 }

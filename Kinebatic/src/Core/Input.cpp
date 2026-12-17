@@ -17,7 +17,7 @@ namespace KBT {
 	void InputManager::ProcessEvent(const SDL_Event& e)
 	{
 		if (e.type == SDL_EVENT_MOUSE_MOTION) {
-			m_mouseDelta += glm::vec2(e.motion.x, e.motion.y);
+			m_mouseDelta += glm::vec2(e.motion.xrel, e.motion.yrel);
 		}
 		if (e.type == SDL_EVENT_MOUSE_WHEEL) {
 			m_wheel += e.wheel.y;

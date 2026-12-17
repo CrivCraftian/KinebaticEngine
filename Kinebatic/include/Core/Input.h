@@ -34,7 +34,10 @@ namespace KBT {
 		const KeyState& Keys() const { return m_keys; };
 		glm::vec2 MouseDelta() const { return m_mouseDelta; };
 		float Wheel() const { return m_wheel; };
+
+		bool MousePressed(int button) const { return (m_mouseCurr & ~m_mousePrev) & SDL_BUTTON_MASK(button); };
 		bool MouseHeld(int button) const { return m_mouseCurr & SDL_BUTTON_MASK(button); };
+		bool MouseReleased(int button) const { return (~m_mouseCurr & m_mousePrev) & SDL_BUTTON_MASK(button); };
 
 	private:
 		KeyState m_keys;

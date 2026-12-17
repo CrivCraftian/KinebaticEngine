@@ -66,4 +66,9 @@ namespace KBT {
 		mesh.Bind();
 		glDrawElements(GL_TRIANGLES, mesh.IndexCount(), GL_UNSIGNED_INT, nullptr);
 	}
+
+	void GLGraphicsContext::ApplySettings(const WindowSettings& window)
+	{
+		SetViewport(window.width, window.height);
+	}
 }

@@ -5,6 +5,8 @@
 #include <Resources/Material.h>
 #include <glm/glm.hpp>
 
+#include <KBTSettings.h>
+
 namespace KBT
 {
     struct RendererConfig
@@ -40,6 +42,6 @@ namespace KBT
         virtual void SetFrame(const FrameData& f) = 0;
         virtual void DrawMesh(const Mesh& mesh, const Material& mat, const glm::mat4& model) = 0;
 
-    protected:
+        virtual void ApplySettings(const WindowSettings& window) = 0;
     };
 }

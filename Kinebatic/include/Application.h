@@ -16,6 +16,8 @@
 
 #include <memory>
 
+#include <KBTSettings.h>
+
 namespace KBT {
 	struct ApplicationDescription {
 		std::string Title;
@@ -33,9 +35,7 @@ namespace KBT {
 		void AddScene(std::unique_ptr<Scene> Scene);
 
 	private:
-		int screenWidth = 1920;
-		int screenHeight = 1080;
-
+		ApplicationSettings m_settings;
 		Window m_window;
 		VirtualFileSystem m_vfs;
 		ResourceManager m_resourceManager;

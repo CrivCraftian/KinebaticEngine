@@ -14,6 +14,8 @@ namespace KBT {
 		void DrawMesh(const Mesh& mesh, const Material& mat, const glm::mat4& model);
 		void SetFrame(const FrameData& f) { m_frame = f; };
 
+		void ApplySettings(const WindowSettings& window) override;
+
 	private:
 		FrameData m_frame;
 

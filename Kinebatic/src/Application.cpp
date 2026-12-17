@@ -9,7 +9,7 @@
 #include <Core.h>
 
 namespace KBT {
-	Application::Application() : m_window("Kinebatic Engine", screenWidth, screenHeight, false),
+	Application::Application() : m_window("Kinebatic Engine", m_settings.window.width, m_settings.window.height, false),
 		m_resourceManager(m_vfs),
 		m_timeManager(), 
 		m_sceneManager() 
@@ -61,10 +61,10 @@ namespace KBT {
 
 		// Render Configuration
 		RendererConfig render_config{
-			screenWidth,
-			screenHeight,
-			true,
-			false,
+			m_settings.window.width,
+			m_settings.window.height,
+			m_settings.window.vsync,
+			m_settings.window.fullscreen,
 			200.f,
 			0.1f
 		};

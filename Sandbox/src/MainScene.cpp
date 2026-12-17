@@ -28,12 +28,19 @@ void MainScene::Init()
 	Scene::Init();
 
 	auto& res = KBT::Core::Resources();
+	auto& actions = Game()->Action();
 
-	KBT::ActionID Jump = Game()->Action().Declare("Jump");
+	KBT::ActionID Jump = actions.Declare("Jump");
+	KBT::ActionID Look = actions.Declare("Look");
+
 	Game()->Action().Bind(SDL_SCANCODE_SPACE, Jump, KBT::InputType::Held);
+	actions.BindAxis(Look, KBT::MouseAxis::Move, { 0.002f, 0.002f });
 
 	constexpr KBT::BehaviourID PlayerJump = KBT::MakeBehaviour("PlayerJump");
+	constexpr KBT::BehaviourID CameraLook = KBT::MakeBehaviour("CameraLook");
+
 	Game()->Behaviour().Register(PlayerJump, ABT::Behaviours::playerJump);
+	Game()->Behaviour().Register(CameraLook, ABT::Behaviours::cameraLook);
 
 	triangle = KBT::ECS::CreateEntity(m_registry);
 	camera = KBT::ECS::CreateEntity(m_registry);
@@ -43,6 +50,7 @@ void MainScene::Init()
 
 	t = &m_registry.emplace<KBT::TransformComponent>(camera);
 	m_registry.emplace<CameraComponent>(camera, 90.f, 1.f, 1000.f, true);
+	m_registry.emplace<KBT::ActionListener>(camera, KBT::ActionListener{ { { Look, CameraLook } } });
 
 	m_registry.emplace<KBT::TransformComponent>(triangle);
 	m_registry.emplace<MeshRenderer>(triangle, &res.Request<KBT::Mesh>("model/Cube.obj"), KBT::Material{ &res.Request<KBT::Shader>("shaders/basic"), &res.Request<KBT::Texture>("gfx/Megamind.jpg")});
