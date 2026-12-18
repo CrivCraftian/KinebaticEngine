@@ -15,9 +15,9 @@ target_include_directories(Kinebatic
 
 target_compile_definitions(Kinebatic
     PUBLIC
-        KBT_RENDERER_D3D11
+        NOMINMAX WIN32_LEAN_AND_MEAN
     PRIVATE
-        KBT_BUILDING_ENGINE
+        NOMINMAX WIN32_LEAN_AND_MEAN
 )
 
 target_precompile_headers(Kinebatic PRIVATE

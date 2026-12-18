@@ -25,6 +25,6 @@ public:
 
 	void Update(float deltaTime, entt::registry& reg) override;
 
-	void end() override;
+	void end(entt::registry& reg) override;
 private:
 };

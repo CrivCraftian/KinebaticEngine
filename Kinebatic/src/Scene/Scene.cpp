@@ -14,6 +14,7 @@ namespace KBT {
     void Scene::Init()
     {
         m_sysManager.AddSystem(std::make_unique<ActionSystem>());
+        m_sysManager.init(m_registry);
     }
 
     void Scene::Update(TimeManager* time)
@@ -23,6 +24,6 @@ namespace KBT {
 
     void Scene::End()
     {
-        m_sysManager.End();
+        m_sysManager.End(m_registry);
     } 
 }

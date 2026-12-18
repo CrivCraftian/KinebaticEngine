@@ -14,9 +14,13 @@
 #include <Resources/ResourceManager.h>
 #include <Filesystem/VirtualFileSystem.h>
 
+#include <Physics/PhysicsEngine.h>
+
 #include <memory>
 
 #include <KBTSettings.h>
+
+using namespace KBT::Physics;
 
 namespace KBT {
 	struct ApplicationDescription {
@@ -42,6 +46,7 @@ namespace KBT {
 		TimeManager m_timeManager;
 		SceneManager m_sceneManager;
 		InputManager m_inputManager;
+		KBT::Physics::PhysicsEngine m_physics;
 		std::unique_ptr<GraphicsContext> m_renderer;
 
 		std::filesystem::path basePath;

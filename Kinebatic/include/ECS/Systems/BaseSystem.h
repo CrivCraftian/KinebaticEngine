@@ -9,7 +9,7 @@ namespace KBT {
 	class BaseSystem {
 	public:
 		virtual void init(entt::registry& reg) {};
-		virtual void end() {};
+		virtual void end(entt::registry& reg) {};
 
 		virtual void Update(float deltaTime, entt::registry& reg) = 0;
 

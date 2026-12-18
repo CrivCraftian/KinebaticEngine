@@ -12,7 +12,8 @@ namespace KBT {
 	Application::Application() : m_window("Kinebatic Engine", m_settings.window.width, m_settings.window.height, false),
 		m_resourceManager(m_vfs),
 		m_timeManager(), 
-		m_sceneManager() 
+		m_sceneManager(),
+		m_physics()
 	{
 		m_resourceManager.ToggleDebug();
 
@@ -26,12 +27,15 @@ namespace KBT {
 
 		m_renderer = RendererFactory::Create(m_window);
 
+		m_physics.Init();
+
 		// Set's core globals
 		Core::s_resources = &m_resourceManager;
 		Core::s_time = &m_timeManager;
 		Core::s_scenes = &m_sceneManager;
 		Core::s_input = &m_inputManager;
 		Core::s_graphics = m_renderer.get();
+		Core::s_physics = &m_physics;
 
 		// Registers data types
 		// Will likely move this
@@ -49,6 +53,7 @@ namespace KBT {
 		Core::s_scenes = nullptr;
 		Core::s_input = nullptr;
 		Core::s_graphics = nullptr;
+		Core::s_physics = nullptr;
 	}
 
 	void Application::init()

@@ -10,6 +10,7 @@
 
 void RenderSystem::init(entt::registry& reg)
 {
+
 }
 
 void RenderSystem::Update(float deltaTime, entt::registry& reg)
@@ -59,6 +60,7 @@ void RenderSystem::Update(float deltaTime, entt::registry& reg)
 	}
 }
 
-void RenderSystem::end()
+void RenderSystem::end(entt::registry& reg)
 {
+
 }

@@ -19,7 +19,7 @@ namespace KBT {
 
 		void init(entt::registry& reg);
 		void Update(TimeManager* time, entt::registry& reg);
-		void End();
+		void End(entt::registry& reg);
 
 		void AddSystem(std::unique_ptr<BaseSystem> system);
 		void RemoveSystem(std::type_index type);

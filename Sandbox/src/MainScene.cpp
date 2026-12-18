@@ -25,8 +25,6 @@ MainScene::~MainScene()
 
 void MainScene::Init()
 {
-	Scene::Init();
-
 	auto& res = KBT::Core::Resources();
 	auto& actions = Game()->Action();
 
@@ -55,6 +53,8 @@ void MainScene::Init()
 	m_registry.emplace<KBT::TransformComponent>(triangle);
 	m_registry.emplace<MeshRenderer>(triangle, &res.Request<KBT::Mesh>("model/Cube.obj"), KBT::Material{ &res.Request<KBT::Shader>("shaders/basic"), &res.Request<KBT::Texture>("gfx/Megamind.jpg")});
 	m_registry.emplace<KBT::ActionListener>(triangle, KBT::ActionListener{ { { Jump, PlayerJump } } });
+	
+	Scene::Init();
 }
 
 void MainScene::Update(KBT::TimeManager* time)

@@ -16,6 +16,13 @@ namespace ABT::Behaviours {
 
 	}
 
+	inline void cameraMove(KBT::BehaviourAxisContext& c) {
+		auto* t = c.reg.try_get<KBT::TransformComponent>(c.self);
+		if (!t) return;
+
+
+	}
+
 	inline bool playerJump(KBT::BehaviourContext& c) {
 		KBT_INFO("It worked");
 

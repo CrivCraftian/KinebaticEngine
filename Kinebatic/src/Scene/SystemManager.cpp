@@ -22,10 +22,10 @@ namespace KBT {
 		}
 	}
 
-	void SystemManager::End()
+	void SystemManager::End(entt::registry& reg)
 	{
 		for (auto& s : m_systems) {
-			s->end();
+			s->end(reg);
 		}
 	}
 

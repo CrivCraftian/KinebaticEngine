@@ -10,6 +10,9 @@ namespace KBT {
 	class GraphicsContext;
 	class InputManager;
 
+	namespace Physics {
+		class PhysicsEngine;
+	}
 	class Core {
 	public:
 		static ResourceManager& Resources() { return *s_resources; };
@@ -17,6 +20,7 @@ namespace KBT {
 		static SceneManager& Scenes() { return *s_scenes; };
 		static GraphicsContext& Graphics() { return *s_graphics; };
 		static InputManager& Input() { return *s_input; };
+		static KBT::Physics::PhysicsEngine& Physics() { return *s_physics; };
 
 	private:
 		friend class Application;
@@ -25,5 +29,6 @@ namespace KBT {
 		static inline SceneManager* s_scenes = nullptr;
 		static inline GraphicsContext* s_graphics = nullptr;
 		static inline InputManager* s_input = nullptr;
+		static inline KBT::Physics::PhysicsEngine* s_physics = nullptr;
 	};
 }
