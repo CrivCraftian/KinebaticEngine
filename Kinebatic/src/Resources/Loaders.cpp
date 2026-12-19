@@ -10,8 +10,12 @@ namespace KBT {
 	{
 		// Using tinyobjloader
 		tinyobj::ObjReader reader;
+
+		tinyobj::ObjReaderConfig config;
+		config.triangulate = true;
+
 		if (!reader.ParseFromString(text, "")) {
-			throw std::runtime_error("OBJ parse failed" + reader.Error());
+			throw std::runtime_error("OBJ parse failed: " + reader.Error());
 		}
 
 		const auto& attrib = reader.GetAttrib();
@@ -26,9 +30,9 @@ namespace KBT {
 								attrib.vertices[3 * idx.vertex_index + 1],
 								attrib.vertices[3 * idx.vertex_index + 2] };
 				if (idx.normal_index >= 0) {
-					v.normal = { attrib.normals[3 * idx.vertex_index + 0],
-									attrib.normals[3 * idx.vertex_index + 1],
-									attrib.normals[3 * idx.vertex_index + 2] };
+					v.normal = { attrib.normals[3 * idx.normal_index + 0],
+									attrib.normals[3 * idx.normal_index + 1],
+									attrib.normals[3 * idx.normal_index + 2] };
 				}
 				else {
 					missingNormals = true;

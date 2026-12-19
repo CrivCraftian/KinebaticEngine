@@ -1,5 +1,6 @@
 #include <Scene/Scene.h>
 #include <ECS/Systems/ActionSystem.h>
+#include <Physics/PhysicsSystem.h>
 
 namespace KBT {
     Scene::Scene() : m_sysManager(Game())
@@ -11,10 +12,15 @@ namespace KBT {
     {
     }
 
+    void Scene::AddSystems()
+    {
+        m_sysManager.AddSystem(std::make_unique<KBT::Physics::PhysicsSystem>());
+        m_sysManager.AddSystem(std::make_unique<ActionSystem>());
+    }
+
     void Scene::Init()
     {
-        m_sysManager.AddSystem(std::make_unique<ActionSystem>());
-        m_sysManager.init(m_registry);
+
     }
 
     void Scene::Update(TimeManager* time)

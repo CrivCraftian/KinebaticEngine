@@ -83,4 +83,9 @@ namespace KBT::Physics {
 			joltShutdown = true;
 		}
 	}
+
+	PhysicsHandle PhysicsEngine::GetHandle(entt::entity entity, entt::registry& reg)
+	{
+		return PhysicsHandle(entity, reg, m_PhysicsSystem->GetBodyInterface(), this);
+	}
 }

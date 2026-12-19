@@ -8,12 +8,14 @@ public:
 	MainScene();
 	~MainScene();
 
+	void AddSystems() override;
 	void Init() override;
 	void Update(KBT::TimeManager* time);
 	void End() override;
 	 
 private:
-	entt::entity triangle, camera, sun;
+	entt::entity cube, camera, sun;
+	entt::entity plane;
 
 	KBT::TransformComponent* t;
 };

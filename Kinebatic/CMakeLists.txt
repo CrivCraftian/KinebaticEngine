@@ -38,8 +38,8 @@ target_link_libraries(Kinebatic
 PUBLIC
     EnTT::EnTT
     glm::glm
-   PRIVATE
     Jolt::Jolt
+   PRIVATE
     imgui::imgui
     SDL3::SDL3
     glad::glad

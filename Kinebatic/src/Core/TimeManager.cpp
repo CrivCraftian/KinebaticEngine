@@ -12,6 +12,8 @@ namespace KBT {
 		m_deltaTime = std::chrono::duration<float>(
 			currentFrame - m_previousTime
 		).count();
+
+		m_previousTime = currentFrame;
 	}
 
 	const float& TimeManager::DeltaTime()

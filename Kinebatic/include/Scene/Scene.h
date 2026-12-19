@@ -16,6 +16,7 @@ namespace KBT {
 
             DISABLE_COPY_AND_MOVE(Scene);
 
+            virtual void AddSystems();
             virtual void Init();
             virtual void Update(TimeManager* time);
             virtual void End();

@@ -24,6 +24,7 @@ namespace KBT {
 			Core::Resources().BeginScene();
 			p_activeScene = m_scenes[m_changeRequest.second].get();
 			p_activeScene->SetGameContext(m_gameEnvironment.get());
+			p_activeScene->AddSystems();
 			p_activeScene->Init();
 			Core::Resources().EndScene();
 

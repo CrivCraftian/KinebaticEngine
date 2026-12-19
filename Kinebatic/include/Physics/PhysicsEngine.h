@@ -36,6 +36,8 @@
 #include <Physics/JoltLayers.h>
 #include <Physics/CollisionEvent.h>
 
+#include <Physics/PhysicsHandle.h>
+
 #include <ECS/Physics.h>
 
 JPH_SUPPRESS_WARNINGS
@@ -47,7 +49,7 @@ namespace KBT::Physics {
 			return JPH::ValidateResult::AcceptAllContactsForThisBodyPair;
 		}
 
-		virtual void OnContactAdded(const JPH::Body& body1, const JPH::Body& body2, const JPH::ContactManifold& manifold, JPH::ContactSettings& settings) override {
+		virtual void	OnContactAdded(const JPH::Body& body1, const JPH::Body& body2, const JPH::ContactManifold& manifold, JPH::ContactSettings& settings) override {
 			std::lock_guard<std::mutex> lock(m_mutex);
 			m_PendingEvents.push_back({
 				.a = ToEntity(body1),
@@ -57,12 +59,43 @@ namespace KBT::Physics {
 				});
 		}
 
+		virtual void	OnContactPersisted(const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold& inManifold, JPH::ContactSettings& ioSettings) override
+		{
+
+		}
+
+		virtual void	OnContactRemoved(const JPH::SubShapeIDPair& inSubShapePair) override
+		{
+
+		}
+
+		void ProcessEvents(entt::registry& registry) {
+			std::lock_guard<std::mutex> lock(m_mutex);
+			for (auto& event : m_PendingEvents) {
+				fireCallback(registry, event.a, event.b, event);
+				fireCallback(registry, event.b, event.a, event);
+			}
+			m_PendingEvents.clear();
+		}
+
 	private:
 		std::vector<CollisionEvent> m_PendingEvents;
 		std::mutex m_mutex;
 
 		entt::entity ToEntity(const JPH::Body& body) {
 			return static_cast<entt::entity>(body.GetUserData());
+		}
+
+		void fireCallback(entt::registry& registry, entt::entity self, entt::entity other, const CollisionEvent& event) {
+			//if (registry.all_of<CollisionBehaviour>(self)) {
+			//	CollisionDispatch::invoke(
+			//		registry.get<CollisionBehaviour>(self).id,
+			//		self,
+			//		other,
+			//		event,
+			//		registry
+			//	);
+			//}
 		}
 
 	};
@@ -87,7 +120,11 @@ namespace KBT::Physics {
 		void Update(TimeManager* time);
 		void Shutdown();
 
+		PhysicsHandle GetHandle(entt::entity entity, entt::registry& reg);
+
 	private:
+		friend class PhysicsSystem;
+
 		JPH::TempAllocatorImpl* m_TempAllocator = nullptr;
 		JPH::JobSystemThreadPool* m_JobSystem = nullptr;
 		JPH::PhysicsSystem* m_PhysicsSystem;
