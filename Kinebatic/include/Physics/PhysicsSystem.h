@@ -17,7 +17,7 @@ namespace KBT::Physics {
 	private:
 		void SyncDynamicBodies(entt::registry& reg);
 
-		JPH::BodyCreationSettings GenBodySettings(const TransformComponent& transform, const Rigidbody3D& rb, JPH::RefConst<JPH::Shape> shape);
+		JPH::BodyCreationSettings GenBodySettings(const TransformComponent& transform, const Rigidbody3D& rb, JPH::RefConst<JPH::Shape> shape, const Collider3D& collider);
 		JPH::BodyID FinaliseBody(entt::entity e, JPH::BodyCreationSettings settings);
 		JPH::BodyID CreateBodyFromCollider(entt::entity e, TransformComponent& transform, Rigidbody3D& rb, Collider3D& collider);
 

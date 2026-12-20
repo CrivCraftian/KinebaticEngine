@@ -76,25 +76,29 @@ namespace KBT {
 
 		for (int b = SDL_BUTTON_LEFT; b <= SDL_BUTTON_X2; ++b) {
 			if (input.MousePressed(b)) {
-				for (auto& bind : m_byMouse[b]) {
+				for (const auto& bind : m_byMouse[b]) {
 					if (bind.type == InputType::Press ||
-						bind.type == InputType::Held) {
+						bind.type == InputType::Held ||
+						bind.type == InputType::Release) {
+
 						m_pending.push_back({
 							{ bind.id, bind.type, true, 0.f },
 							{ InputSource::Type::Mouse, b },
-							0.f });
+							0.f
+							});
 					}
 				}
 			}
 
 			if (input.MouseReleased(b)) {
-				for (auto& bind : m_byMouse[b]) {
-					if (bind.type == InputType::Release) {
-						m_pending.push_back({
-							{ bind.id, bind.type, false, 0.f },
-							{ InputSource::Type::Mouse, b },
-							0.f });
-					}
+				for (auto& p : m_pending) {
+					if (p.source.Type != InputSource::Type::Mouse ||
+						p.source.code != b ||
+						p.action.inputType == InputType::Press)
+						continue;
+
+					p.action.stillHeld = false;
+					p.sinceRelease = 0.f;
 				}
 			}
 		}
@@ -105,16 +109,12 @@ namespace KBT {
 			if (key < 0 || key >= SDL_SCANCODE_COUNT)
 				continue;
 
-			for (const Binding& b : m_byKey[key])
-			{
-				if (b.type == InputType::Press ||
-					b.type == InputType::Held)
-				{
-					m_pending.push_back({
-						{ b.id, b.type, true, 0.f },
-						{InputSource::Type::Key, key}, 0.f
-						});
-				}
+			for (const Binding& b : m_byKey[key]) {
+				m_pending.push_back({
+					{ b.id, b.type, true, 0.f },
+					{ InputSource::Type::Key, key },
+					0.f
+					});
 			}
 		}
 
@@ -123,15 +123,14 @@ namespace KBT {
 			if (key < 0 || key >= SDL_SCANCODE_COUNT)
 				continue;
 
-			for (const Binding& b : m_byKey[key])
-			{
-				if (b.type == InputType::Release)
-				{
-					m_pending.push_back({
-						{ b.id, b.type, false, 0.f },
-						{ InputSource::Type::Key, key }, 0.f
-						});
-				}
+			for (auto& p : m_pending) {
+				if (p.source.Type != InputSource::Type::Key ||
+					p.source.code != key ||
+					p.action.inputType == InputType::Press)
+					continue;
+
+				p.action.stillHeld = false;
+				p.sinceRelease = 0.f;
 			}
 		}
 
@@ -153,6 +152,10 @@ namespace KBT {
 	void ActionMapper::Consume(const std::function<bool(const ConsumedAction&)>& tryConsume)
 	{
 		std::erase_if(m_pending, [&](const Pending& p) { 
+			if (p.action.inputType == InputType::Release &&
+				p.action.stillHeld)
+				return false;
+
 			if (!tryConsume(p.action)) return false;
 
 			if (p.action.inputType == InputType::Held && p.action.stillHeld) return false;

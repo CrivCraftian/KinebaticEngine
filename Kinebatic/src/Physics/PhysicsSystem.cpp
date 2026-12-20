@@ -10,8 +10,8 @@ namespace KBT::Physics {
 
 	void PhysicsSystem::Update(float deltaTime, entt::registry& reg)
 	{
-		SyncDynamicBodies(reg);
 		Core::Physics().Update(&Core::Time());
+		SyncDynamicBodies(reg);
 		Core::Physics().m_ContactListener.ProcessEvents(reg);
 	}
 
@@ -41,7 +41,11 @@ namespace KBT::Physics {
 		}
 	}
 
-	JPH::BodyCreationSettings PhysicsSystem::GenBodySettings(const TransformComponent& transform, const Rigidbody3D& rb, JPH::RefConst<JPH::Shape> shape)
+	JPH::BodyCreationSettings PhysicsSystem::GenBodySettings(
+		const TransformComponent& transform,
+		const Rigidbody3D& rb,
+		JPH::RefConst<JPH::Shape> shape,
+		const Collider3D& collider)
 	{
 		JPH::RVec3 position(
 			transform.Translation.x,
@@ -56,16 +60,16 @@ namespace KBT::Physics {
 			transform.Rotation.w
 		);
 
-		JPH::EMotionType motionType = rb.MotionType;
-		JPH::ObjectLayer layer = rb.layer;
-
 		JPH::BodyCreationSettings settings(
 			shape,
 			position,
 			rotation,
-			motionType,
-			layer
+			rb.MotionType,
+			rb.layer
 		);
+
+		settings.mFriction = collider.friction;
+		settings.mRestitution = collider.restitution;
 
 		if (rb.MotionType != JPH::EMotionType::Static) {
 			settings.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateMassAndInertia;
@@ -131,7 +135,10 @@ namespace KBT::Physics {
 		}
 		}
 
-		return FinaliseBody(e, GenBodySettings(transform, rb, shape));
+		return FinaliseBody(
+			e,
+			GenBodySettings(transform, rb, shape, collider)
+		);
 	}
 
 	void PhysicsSystem::OnRigidbodyAdded(entt::registry& reg, entt::entity entity)

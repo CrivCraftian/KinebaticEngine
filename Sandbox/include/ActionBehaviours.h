@@ -1,6 +1,9 @@
 #pragma once
 #include <Input/BehaviourTypes.h>
 #include <Core/Logger.h>
+#include <Core.h>
+
+#include <ECS/Transform.h>
 
 #include <string>
 
@@ -41,5 +44,15 @@ namespace ABT::Behaviours {
 	{
 		if (auto* t = c.reg.try_get<KBT::TransformComponent>(c.self))
 			t->Translation.y += c.value.y * kMoveSpeed * c.dt;
+	}
+
+	inline bool PushBall(KBT::BehaviourContext& c) {
+		auto* rb = c.reg.try_get<KBT::Rigidbody3D>(c.self);
+		if (!rb) return false;
+
+		auto handler = KBT::Core::Physics().GetHandle(c.self, c.reg);
+		handler.ApplyImpulse(glm::vec3(0.f, 0.f, 100.f + c.action.heldTime * 100.f));
+
+		return true;
 	}
 }

@@ -10,17 +10,29 @@ namespace KBT {
 
 	void InputManager::BeginFrame()
 	{
+		m_mousePrev = m_mouseCurr;
 		m_mouseDelta = { 0.f, 0.f };
 		m_wheel = 0.f;
 	}
 
 	void InputManager::ProcessEvent(const SDL_Event& e)
 	{
-		if (e.type == SDL_EVENT_MOUSE_MOTION) {
+		switch (e.type) {
+		case SDL_EVENT_MOUSE_MOTION:
 			m_mouseDelta += glm::vec2(e.motion.xrel, e.motion.yrel);
-		}
-		if (e.type == SDL_EVENT_MOUSE_WHEEL) {
+			break;
+
+		case SDL_EVENT_MOUSE_WHEEL:
 			m_wheel += e.wheel.y;
+			break;
+
+		case SDL_EVENT_MOUSE_BUTTON_DOWN:
+			m_mouseCurr |= SDL_BUTTON_MASK(e.button.button);
+			break;
+
+		case SDL_EVENT_MOUSE_BUTTON_UP:
+			m_mouseCurr &= ~SDL_BUTTON_MASK(e.button.button);
+			break;
 		}
 	}
 

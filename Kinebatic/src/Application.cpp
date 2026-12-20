@@ -94,6 +94,7 @@ namespace KBT {
 			m_renderer->EndFrame();
 
 			m_window.SwapBuffers();
+			m_inputManager.EndFrame();
 		}
 	}
 

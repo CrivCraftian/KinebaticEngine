@@ -61,9 +61,12 @@ namespace KBT {
 			Cylinder cylinder;
 		};
 
+		float friction = 0.2f;
+		float restitution = 0.f;
+
 		Collider3D() : type(ColliderType::Box) { box.halfExtents = glm::vec3(0.5f, 0.5f, 0.5f); };
 
-		Collider3D(ColliderType type, float a = 0.f, float b = 0.f, float c = 0.f) : type(type) {
+		Collider3D(ColliderType type, float a = 0.f, float b = 0.f, float c = 0.f, float friction = 0.2f, float restitution = 0.f) : type(type), friction(friction), restitution(restitution) {
 			switch (type) {
 			case ColliderType::Box:
 				box.halfExtents = glm::vec3(a, b, c);
