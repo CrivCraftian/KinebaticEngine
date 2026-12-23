@@ -22,6 +22,8 @@ namespace KBT {
 		void AddScene(std::unique_ptr<Scene> scene);
 		void LoadScene(int index);
 
+		void Shutdown();
+
 	private:
 		std::vector<std::unique_ptr<Scene>> m_scenes;
 

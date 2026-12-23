@@ -15,7 +15,7 @@ namespace KBT {
 			return std::filesystem::exists(m_root / relativePath);
 		}
 
-		// Opens file and 
+		// Opens file
 		std::vector<std::byte> ReadFile(const std::string& p) const override {
 			// Opens file, throws if unable
 			std::ifstream f(m_root / p, std::ios::binary | std::ios::ate);

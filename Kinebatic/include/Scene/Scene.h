@@ -9,30 +9,36 @@
 #include <entt/entt.hpp>
 
 namespace KBT {
-        class Scene {
-        public:
-            Scene();
-            virtual ~Scene();
+    class SceneManager;
 
-            DISABLE_COPY_AND_MOVE(Scene);
+    class Scene {
+    public:
+        Scene();
+        virtual ~Scene();
 
-            virtual void AddSystems();
-            virtual void Init();
-            virtual void Update(TimeManager* time);
-            virtual void End();
+        DISABLE_COPY_AND_MOVE(Scene);
 
-        protected:
+        virtual void AddSystems();
+        virtual void Init();
+        virtual void Update(TimeManager* time);
+        virtual void End();
 
-            GameEnvironment* Game() const { return m_Game; };
+    protected:
+        GameEnvironment* Game() const { return m_Game; };
+        SceneManager* SManager() const { return m_sceneManager; };
 
-            SystemManager m_sysManager;
+        SystemManager m_sysManager;
 
-            entt::registry m_registry;
+        entt::registry m_registry;
 
-        private:
-            friend SceneManager;
-            void SetGameContext(GameEnvironment* gameContext) { m_Game = gameContext; m_sysManager.SetGameContext(gameContext); };
+    private:
+        friend SceneManager;
+        void SetGameContext(GameEnvironment* gameContext) { m_Game = gameContext; m_sysManager.SetGameContext(gameContext); };
 
-            GameEnvironment* m_Game;
-        };
+        void SetSceneManager(SceneManager* sceneManager) { m_sceneManager = sceneManager; };
+
+        SceneManager* m_sceneManager = nullptr;
+
+        GameEnvironment* m_Game = nullptr;
+    };
 }

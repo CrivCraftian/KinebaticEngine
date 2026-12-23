@@ -1,5 +1,6 @@
 #pragma once
 
+// Application settings header
 namespace KBT {
 	struct WindowSettings {
 		int width = 1920;

@@ -39,15 +39,17 @@ namespace KBT {
 		void AddScene(std::unique_ptr<Scene> Scene);
 
 	private:
+		void OnResize(int w, int h);
+
 		ApplicationSettings m_settings;
 		Window m_window;
 		VirtualFileSystem m_vfs;
 		ResourceManager m_resourceManager;
 		TimeManager m_timeManager;
-		SceneManager m_sceneManager;
 		InputManager m_inputManager;
 		KBT::Physics::PhysicsEngine m_physics;
 		std::unique_ptr<GraphicsContext> m_renderer;
+		SceneManager m_sceneManager;
 
 		std::filesystem::path basePath;
 	};

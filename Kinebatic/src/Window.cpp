@@ -37,7 +37,15 @@ namespace KBT {
 		while (SDL_PollEvent(&e)) {
 			if (e.type == SDL_EVENT_QUIT) m_shouldClose = true;
 
+			if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST) { m_focused = false; ApplyCapture(); }
+			if (e.type == SDL_EVENT_WINDOW_FOCUS_GAINED) { m_focused = true;  ApplyCapture(); }
+
 			onEvent(e);
 		}
+	}
+
+	void Window::ApplyCapture()
+	{
+		SDL_SetWindowRelativeMouseMode(m_window, m_captureWanted && m_focused);
 	}
 }

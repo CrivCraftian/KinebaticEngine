@@ -31,5 +31,6 @@ namespace KBT {
     void Scene::End()
     {
         m_sysManager.End(m_registry);
+        m_registry.clear();
     } 
 }

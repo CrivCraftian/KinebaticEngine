@@ -1,5 +1,7 @@
 #pragma once
 
+// Precompiled header I keep forgetting to use
+
 // Standard library
 #include <memory>
 #include <string>

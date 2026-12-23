@@ -3,11 +3,6 @@
 #include <iterator>
 
 namespace KBT {
-	InputManager::InputManager()
-	{
-
-	}
-
 	void InputManager::BeginFrame()
 	{
 		m_mousePrev = m_mouseCurr;
@@ -59,5 +54,10 @@ namespace KBT {
 
 		std::set_difference(m_keys.curr.begin(), m_keys.curr.end(), m_keys.prev.begin(), m_keys.prev.end(), std::back_inserter(m_keys.pressed));
 		std::set_difference(m_keys.prev.begin(), m_keys.prev.end(), m_keys.curr.begin(), m_keys.curr.end(), std::back_inserter(m_keys.released));
+
+		if (m_discardMotion) {
+			m_mouseDelta = { 0.f, 0.f };
+			m_discardMotion = false;
+		}
 	}
 }

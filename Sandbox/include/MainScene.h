@@ -17,6 +17,8 @@ private:
 	entt::entity cube, camera, sun;
 	entt::entity plane;
 
+	entt::entity example;
+
 	entt::entity aisle, gutter, fascade, ball;
 
 	KBT::TransformComponent* t;

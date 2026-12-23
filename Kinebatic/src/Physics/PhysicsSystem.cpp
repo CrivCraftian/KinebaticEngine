@@ -19,6 +19,8 @@ namespace KBT::Physics {
 	{
 		reg.on_destroy<Rigidbody3D>().disconnect<&PhysicsSystem::OnRigidbodyRemoved>(this);
 		reg.on_construct<Rigidbody3D>().disconnect<&PhysicsSystem::OnRigidbodyAdded>(this);
+
+		Core::Physics().Clear();
 	}
 
 	void PhysicsSystem::SyncDynamicBodies(entt::registry& reg)

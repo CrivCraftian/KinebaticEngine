@@ -122,6 +122,8 @@ namespace KBT::Physics {
 
 		PhysicsHandle GetHandle(entt::entity entity, entt::registry& reg);
 
+		void Clear();
+
 	private:
 		friend class PhysicsSystem;
 

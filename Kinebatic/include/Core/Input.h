@@ -6,6 +6,8 @@
 #include <bitset>
 #include <algorithm>
 
+#include <Window.h>
+
 #include <glm/glm.hpp>
 
 namespace KBT {
@@ -19,7 +21,7 @@ namespace KBT {
 
 	class InputManager {
 	public:
-		InputManager();
+		InputManager(Window* window) : m_window(window) {};
 
 		void BeginFrame();
 		void ProcessEvent(const SDL_Event& e);
@@ -39,10 +41,16 @@ namespace KBT {
 		bool MouseHeld(int button) const { return m_mouseCurr & SDL_BUTTON_MASK(button); };
 		bool MouseReleased(int button) const { return (~m_mouseCurr & m_mousePrev) & SDL_BUTTON_MASK(button); };
 
+		void SetMouseLocked(bool locked) { if (!m_window) return; m_window->SetMouseCaptured(locked); m_discardMotion = true; }
+		bool MouseLocked() const { return m_window && m_window->MouseCaptured(); };
+
 	private:
 		KeyState m_keys;
 		SDL_MouseButtonFlags m_mouseCurr = 0, m_mousePrev = 0;
 		glm::vec2 m_mouseDelta{ 0.f };
 		float m_wheel = 0.f;
+
+		Window* m_window;
+		bool m_discardMotion = false;
 	};
 }

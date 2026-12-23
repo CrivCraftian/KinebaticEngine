@@ -19,6 +19,9 @@ namespace KBT
         float screenNear = 0.1f;
     };
 
+    /// <summary>
+    /// Frame data sent to graphics context
+    /// </summary>
     struct FrameData {
         glm::mat4 viewProj{ 1.f };
         glm::vec3 lightDir{ -0.4f, -1.f, -0.3f };

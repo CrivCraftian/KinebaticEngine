@@ -55,4 +55,9 @@ namespace ABT::Behaviours {
 
 		return true;
 	}
+
+	inline bool ReloadScene0(KBT::BehaviourContext& c) {
+		KBT::Core::Scenes().LoadScene(0);
+		return true;
+	}
 }

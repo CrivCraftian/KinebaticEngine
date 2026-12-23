@@ -4,10 +4,6 @@
   "dependencies": [
     "entt",
     "joltphysics",
-    {
-      "name": "imgui",
-      "features": [ "sdl3-binding", "opengl3-binding" ]
-    },
     "sdl3",
     "glm",
     {

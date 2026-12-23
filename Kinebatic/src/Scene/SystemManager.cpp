@@ -24,9 +24,11 @@ namespace KBT {
 
 	void SystemManager::End(entt::registry& reg)
 	{
+		// Removes systems
 		for (auto& s : m_systems) {
 			s->end(reg);
 		}
+		m_systems.clear();
 	}
 
 	void SystemManager::AddSystem(std::unique_ptr<BaseSystem> system)
@@ -37,6 +39,7 @@ namespace KBT {
 
 	void SystemManager::RemoveSystem(std::type_index type)
 	{
+		// Removes system by type
 		m_systems.erase(
 			std::remove_if(
 				m_systems.begin(),

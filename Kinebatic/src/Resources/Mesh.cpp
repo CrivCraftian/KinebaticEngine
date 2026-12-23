@@ -8,6 +8,7 @@ namespace KBT {
 	// Although they can be loaded mid scene
 	void Mesh::Load(const VirtualFileSystem& vfs)
 	{
+		// OpenGL specific data loading
 		MeshData data = LoadMeshData(path(), vfs.ReadText(path()));
 
 		glGenVertexArrays(1, &m_vao);

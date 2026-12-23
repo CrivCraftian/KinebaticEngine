@@ -21,7 +21,10 @@ namespace KBT {
 		void Update(TimeManager* time, entt::registry& reg);
 		void End(entt::registry& reg);
 
+		// Adds a passed in system
 		void AddSystem(std::unique_ptr<BaseSystem> system);
+
+		// Remove's system based off of type
 		void RemoveSystem(std::type_index type);
 
 		void SetGameContext(GameEnvironment* gameContext) { m_gameContext = gameContext; };

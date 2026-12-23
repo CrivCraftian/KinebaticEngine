@@ -5,6 +5,8 @@
 #include <Input/BehaviourRegistry.h>
 
 namespace KBT {
+	// A class representing a games context
+	// For game wide systems that need aren't scene dependant
 	class GameEnvironment {
 	public:
 		void Update(TimeManager* time);

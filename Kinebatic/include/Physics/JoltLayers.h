@@ -6,6 +6,10 @@
 
 JPH_SUPPRESS_WARNINGS
 
+// Jolt layers setup
+// Required for basic physics to function
+// Additional unused layers are for further development
+
 namespace KBT::Physics {
 	namespace Layers {
 		static constexpr JPH::ObjectLayer STATIC = 0;

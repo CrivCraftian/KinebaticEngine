@@ -28,7 +28,7 @@ namespace ABT {
 					+ forward * (spacing * row)
 					+ right * (spacing * (col - row * 0.5f));
 
-				entt::entity pin = CreateCylinder(registry, 0.05f, 0.4f, JPH::EMotionType::Dynamic, KBT::Physics::Layers::MOVING, 0.3f, 0.15f);
+				entt::entity pin = CreateCylinder(registry, 0.04f, 0.6f, JPH::EMotionType::Dynamic, KBT::Physics::Layers::MOVING, 0.3f, 0.15f);
 				registry.emplace<MeshRenderer>(pin, meshRenderer);
 				KBT::Core().Physics().GetHandle(pin, registry).SetWorldPosition(position);
 

@@ -88,4 +88,19 @@ namespace KBT::Physics {
 	{
 		return PhysicsHandle(entity, reg, m_PhysicsSystem->GetBodyInterface(), this);
 	}
+
+	void PhysicsEngine::Clear()
+	{
+		if (!m_PhysicsSystem) return;
+
+		JPH::BodyInterface& bodies = m_PhysicsSystem->GetBodyInterface();
+
+		JPH::BodyIDVector ids;
+		m_PhysicsSystem->GetBodies(ids);
+
+		for (const JPH::BodyID& id : ids) {
+			if (bodies.IsAdded(id)) bodies.RemoveBody(id);
+			bodies.DestroyBody(id);
+		}
+	}
 }
